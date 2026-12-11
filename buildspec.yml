@@ -1,0 +1,13 @@
+version: 0.2
+phases:
+  install:
+    runtime-versions:
+      python: 3.12
+  build:
+    commands:
+      - python3 -m unittest discover -s tests -v && python3 scripts/package.py && python3 scripts/verify_artifact.py
+artifacts:
+  base-directory: dist
+  files:
+    - service.zip
+    - service.zip.sha256

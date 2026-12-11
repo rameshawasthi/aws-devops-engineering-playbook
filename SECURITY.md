@@ -1,0 +1,3 @@
+# Security policy
+
+Use personal sandbox accounts and fictional data only. Never commit access keys, tokens, passwords, private PDFs, screenshots, company details, Terraform state or raw cloud logs. Use short-lived roles and narrowly scoped permissions. Keep S3 Block Public Access on; encrypt artifacts; set retention and review billing. Budget alerts are not spending caps. Do not run cloud steps without owner approval. If a secret is exposed, revoke/rotate it immediately and assess audit logs; deleting a Git file alone is insufficient. Report findings privately to the repository owner; do not open public issues containing sensitive details. No production support or security guarantees are implied.
