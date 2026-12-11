@@ -11,3 +11,7 @@ Project: Event-driven remediation platform.
 ## Planned evidence
 
 Define the business requirement, implement in sandbox only after approval, execute positive/negative tests, capture sanitized evidence and cleanup. No domain-specific lab result is claimed.
+
+## Applied engineering notes
+
+- [event driven remediation](01-event-driven-remediation.md) — design patterns, examples, validation plan and official references.

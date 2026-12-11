@@ -59,3 +59,19 @@ Before release retain a known-good version and record the artifact checksum. Tes
 Review CodeBuild compute, S3 storage/requests, CodePipeline executions/actions, CloudWatch logs/alarms, Lambda requests/duration, CodeArtifact, KMS and later container/image costs. Prefer manual execution, limited log retention, and avoid persistent EC2/ALB/EKS in first increments. Delete only dedicated resources after validation, following each lab's cleanup. No deployment is authorized by this document.
 
 [First lab](../../domains/01-sdlc-automation/labs/01-codebuild-cloudwatch.md) · [Local validation](validation.md) · [AWS CodeDeploy deployment configurations](https://docs.aws.amazon.com/codedeploy/latest/userguide/deployment-configurations.html)
+
+## Applied engineering extension backlog — 2026-12-11
+
+These notes extend the delivery platform without expanding the first lab's cost or scope. All implementation and cloud validation below remain pending.
+
+| Sequence | Capability | Acceptance criterion | Design note |
+|---|---|---|---|
+| 1 | CodeBuild and protected artifacts | Signed role access; successful and intentionally failed builds; verified checksum and logs | [Governance](../../domains/06-security-and-compliance/01-multi-account-governance-patterns.md) |
+| 2 | Source integration and Lambda canary | Trace commit to artifact; failed health check restores known-good version | [Release engineering](../../domains/01-sdlc-automation/08-release-engineering-patterns.md) |
+| 3 | Reusable infrastructure | Review change set; safe deletion and no unmanaged resources | [Infrastructure lifecycle](../../domains/02-configuration-management-iac/01-infrastructure-lifecycle-patterns.md) |
+| 4 | Release health and resilience | Measure baseline latency and demonstrate controlled recovery | [Recovery](../../domains/03-resilient-cloud-solutions/01-failure-recovery-patterns.md) |
+| 5 | Observability | Synthetic structured logs yield correct metrics and retained evidence | [Observability](../../domains/04-monitoring-and-logging/01-observability-patterns.md) |
+| 6 | Event response | Synthetic failure routes to alert; approved remediation is idempotent | [Incident response](../../domains/05-incident-and-event-response/01-event-driven-remediation.md) |
+| 7 | Cross-account and regional expansion | Least privilege, encrypted artifacts and separately tested recovery | [Governance](../../domains/06-security-and-compliance/01-multi-account-governance-patterns.md) |
+
+ECS green validation, EC2 deployment hooks, Aurora, AFT, File Gateway and organization-level security remain separate later exercises; do not create their resources merely to complete the first sprint.
