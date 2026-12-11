@@ -25,6 +25,14 @@ A source identity needs sts:AssumeRole permission for the destination role, and 
 
 For an audit Lambda, use a dedicated security account where practical. Its execution role can assume only allowlisted member AuditReader roles. Each member role trusts the exact central role and allows only EC2 DescribeSecurityGroups and DescribeSecurityGroupRules (these describe actions require Resource "*" in the member account). Paginate all approved Regions/accounts, handle inaccessible accounts explicitly and never log temporary credentials.
 
+### Reference design: multi-account network posture inventory
+
+![Original multi-account network posture inventory architecture](../../architecture/diagrams/multi-account-network-posture-inventory.svg)
+
+A fictional fulfillment and analytics platform runs scheduled read-only inventories from a dedicated security tooling account. EventBridge Scheduler invokes the collector, which assumes each allowlisted NetworkInventoryReader role and uses the temporary session to call EC2 Describe APIs. The collector stores sanitized, encrypted reports in a private S3 bucket. The management account remains a governance boundary, not a workload host. Record incomplete scans explicitly and never publish session credentials. This is a proposed design, not an executed lab.
+
+The diagram is independently authored with custom symbols; it does not reproduce course graphics or claim to be an official AWS diagram. The illustrative role names in this figure are independent of the generic trust-policy example below.
+
 Example destination trust policy using fictional account ID and role:
 ```json
 {
