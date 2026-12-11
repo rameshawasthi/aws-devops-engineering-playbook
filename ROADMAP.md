@@ -12,6 +12,10 @@ Baseline: 2026-12-11 (JST). Sequence is milestone-driven, not a promised certifi
 | 06 | Security and Compliance (17%) | Secure cloud delivery platform | Least-privilege tests, encryption, audit evidence and security gates | Planned |
 | 07 | Integrated capstone (supplementary) | Containerized delivery platform | CI/CD + IaC + observability + recovery + security; ECS then EKS when budget allows | Planned |
 
+## Capability map
+
+See [Engineering capability curriculum](ENGINEERING-CURRICULUM.md) for cross-domain skills, planned evidence and service lifecycle decisions.
+
 ## Supplementary engineering track
 
 Git and GitHub Actions; Linux and networking; Python and Bash; Terraform and CDK; Jenkins; Docker, ECS, EKS and Kubernetes; Prometheus and Grafana; SRE and DevSecOps. Prioritize skills that support the active project; not all are explicit exam objectives.
@@ -20,7 +24,7 @@ Git and GitHub Actions; Linux and networking; Python and Bash; Terraform and CDK
 
 | ID | Deliverable | State |
 |---|---|---|
-| S01-01 | Repository governance and domain indexes | Draft prepared |
+| S01-01 | Repository governance and domain indexes | Published |
 | S01-02 | Original SDLC, source control, build, package and image tutorials | Draft prepared |
 | S01-03 | Local health handler, tests, packaged ZIP and SHA-256 verification | Local validation recorded separately |
 | S01-04 | CodeBuild success/failure and CloudWatch Logs lab | Pending owner approval and AWS execution |
