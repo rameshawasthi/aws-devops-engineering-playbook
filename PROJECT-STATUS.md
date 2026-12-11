@@ -1,23 +1,23 @@
 # Project status
 
-Updated: 2026-12-11 (JST). Active sprint: 01 — SDLC Automation and CI/CD Engineering.
+Updated: 2026-12-11 JST. Active sprint: 01 — SDLC Automation and CI/CD Engineering.
 
 | Workstream | Status | Evidence / next step |
 |---|---|---|
-| Repository scaffolding | Prepared for review | Import through dedicated feature branch |
-| GitHub integration | Verified | Repository read/write access restored; empty repository bootstrapped |
-| Original tutorials | Draft | Review domain 1 documents |
-| Local application | Implemented in starter | [Validation](projects/01-cicd-delivery-platform/validation.md) |
-| CodeBuild + CloudWatch | Not executed | First cloud lab, owner approval required |
-| CodePipeline and deployment | Design only | Implement incrementally after build validation |
-| AWS resources | Not deployed | No cloud cost incurred by starter generation |
-| PR and merge | Pending review | Owner review and explicit merge approval mandatory |
+| Repository scaffolding and starter tutorials | Published | PR #1 merged; main commit 4611c61 |
+| GitHub integration | Verified | Read/write access; review workflow enabled |
+| Six applied domain notes | Prepared for review | Dedicated feature branch; not yet merged |
+| Local application | Starter implemented | [Prior local validation](projects/01-cicd-delivery-platform/validation.md); user-run evidence pending |
+| CodeBuild + CloudWatch | Not executed | [First cloud lab](domains/01-sdlc-automation/labs/01-codebuild-cloudwatch.md), owner approval required |
+| CodePipeline and deployment | Design only | Add secure artifact access, source triggers and release validation incrementally |
+| IaC, resilience, monitoring, response, governance | Design notes | See domain indexes; implementation remains planned |
+| AWS resources | Not deployed by this workflow | No cloud cost incurred by documentation changes |
 
-## Risks and decisions
+## Decisions and risks
 
-- The repository was verified empty with default branch main; a minimal README bootstrap commit enables the feature-branch PR workflow. Do not overwrite existing work.
-- Choose Python standard library to minimize setup and dependency risk. Proposed first target is Lambda, with EC2/ECS/EKS alternatives later.
-- Tokyo (`ap-northeast-1`) is a proposed sandbox region; confirm service availability, quotas and pricing before provisioning.
-- Avoid automatic deployments, broad IAM roles, public artifacts and untrusted PR execution with credentials.
-- Source documents are private, unofficial reference material, never commit them or reuse exam questions.
-- No license chosen, pending owner decision. No branch protection or Actions settings changed.
+- Preserve the seven published foundation tutorials; new notes extend them rather than replace them.
+- The initial deployment target remains a Python Lambda-compatible sample. ECS, EC2 and regional release variants are future exercises.
+- Tokyo is the proposed sandbox region; confirm account, quotas, pricing and permissions before provisioning.
+- New diagrams and code fragments are illustrative; no AWS deployment, IAM policy validation, Mermaid rendering or cloud smoke-test results are asserted by this review.
+- Explicit approval required for merges, resource provisioning, destructive actions and account-level configuration.
+- Keep third-party study resources and private learning history out of the public repository. No license, branch protection or Actions settings changed.

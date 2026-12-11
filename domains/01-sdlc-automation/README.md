@@ -20,3 +20,7 @@ Project: Secure delivery pipeline.
 8. [CodeBuild + CloudWatch lab](labs/01-codebuild-cloudwatch.md)
 
 [Delivery platform](../../projects/01-cicd-delivery-platform/README.md)
+
+## Applied engineering notes
+
+- [release engineering patterns](08-release-engineering-patterns.md) — design patterns, examples, validation plan and official references.

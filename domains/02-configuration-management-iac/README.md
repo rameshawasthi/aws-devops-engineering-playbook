@@ -11,3 +11,7 @@ Project: Reusable infrastructure platform.
 ## Planned evidence
 
 Define the business requirement, implement in sandbox only after approval, execute positive/negative tests, capture sanitized evidence and cleanup. No domain-specific lab result is claimed.
+
+## Applied engineering notes
+
+- [infrastructure lifecycle patterns](01-infrastructure-lifecycle-patterns.md) — design patterns, examples, validation plan and official references.
