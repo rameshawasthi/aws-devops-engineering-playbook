@@ -1,0 +1,32 @@
+# Engineering roadmap
+
+Baseline: 2026-12-11 (JST). Sequence is milestone-driven, not a promised certification date. Each sprint requires a reviewed design, working sandbox implementation, failure/recovery evidence, cost and cleanup notes, and an approved PR.
+
+| Sprint | Domain | Deliverable | Exit criteria | State |
+|---|---|---|---|---|
+| 01 | SDLC Automation (22%) | Secure delivery pipeline | Successful and failed builds; artifact checksum; reviewed release and rollback plan | Active |
+| 02 | Configuration Management and IaC (17%) | Reusable infrastructure platform | Repeatable stack provisioning; change preview; drift investigation; teardown | Planned |
+| 03 | Resilient Cloud Solutions (15%) | Resilience and recovery platform | Failure injection, measured recovery, backup restore evidence | Planned |
+| 04 | Monitoring and Logging (15%) | Observability platform | Metrics and logs, tested alarm, retention policy | Planned |
+| 05 | Incident and Event Response (14%) | Event-driven remediation platform | Test event, notification, safe remediation and rollback | Planned |
+| 06 | Security and Compliance (17%) | Secure cloud delivery platform | Least-privilege tests, encryption, audit evidence and security gates | Planned |
+| 07 | Integrated capstone (supplementary) | Containerized delivery platform | CI/CD + IaC + observability + recovery + security; ECS then EKS when budget allows | Planned |
+
+## Supplementary engineering track
+
+Git and GitHub Actions; Linux and networking; Python and Bash; Terraform and CDK; Jenkins; Docker, ECS, EKS and Kubernetes; Prometheus and Grafana; SRE and DevSecOps. Prioritize skills that support the active project; not all are explicit exam objectives.
+
+## Sprint 01 milestones
+
+| ID | Deliverable | State |
+|---|---|---|
+| S01-01 | Repository governance and domain indexes | Draft prepared |
+| S01-02 | Original SDLC, source control, build, package and image tutorials | Draft prepared |
+| S01-03 | Local health handler, tests, packaged ZIP and SHA-256 verification | Local validation recorded separately |
+| S01-04 | CodeBuild success/failure and CloudWatch Logs lab | Pending owner approval and AWS execution |
+| S01-05 | CodeArtifact dependency policy and package experiment | Planned |
+| S01-06 | GitHub connection and CodePipeline source/build integration | Planned |
+| S01-07 | Lambda test environment, smoke tests, approval, version/alias and rollback | Planned |
+| S01-08 | Image Builder and alternative EC2/ECS release patterns | Planned |
+
+[Domain 1 objectives](https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain1.html)

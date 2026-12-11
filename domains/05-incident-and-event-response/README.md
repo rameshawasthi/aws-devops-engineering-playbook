@@ -1,0 +1,13 @@
+# Domain 5: Incident and Event Response
+
+Exam weight: 14%. [Official objectives](https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain5.html).
+
+## Engineering scope
+
+EventBridge, SNS, Lambda, Systems Manager Automation; incident runbooks.
+
+Project: Event-driven remediation platform.
+
+## Planned evidence
+
+Define the business requirement, implement in sandbox only after approval, execute positive/negative tests, capture sanitized evidence and cleanup. No domain-specific lab result is claimed.
