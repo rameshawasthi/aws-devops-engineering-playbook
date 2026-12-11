@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="730" viewBox="0 0 1200 730" role="img" aria-labelledby="title desc">
+<title id="title">Multi-account network posture inventory</title><desc id="desc">A scheduled Lambda in a security tooling account assumes scoped audit roles in two workload accounts, reads EC2 security group configuration using temporary credentials, and writes findings to a private report bucket. The management account governs the organization.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#42566d"/></marker><marker id="orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#b65b12"/></marker></defs>
+<rect width="1200" height="730" rx="16" fill="#fff"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#232f3e">
+<text x="34" y="42" font-size="27" font-weight="700">Multi-account network posture inventory</text>
+<text x="34" y="67" font-size="14" fill="#526477">Enterprise pattern • read-only discovery • temporary credentials • centralized evidence</text>
+<rect x="28" y="88" width="1144" height="581" rx="14" fill="#f8fafc" stroke="#66778a" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="48" y="111" font-size="14" font-weight="700">AWS ORGANIZATIONS</text>
+<rect x="48" y="126" width="1104" height="56" rx="8" fill="#e9eef4" stroke="#9ba9b8"/>
+<text x="66" y="149" font-size="15" font-weight="700">Organization management account</text><text x="66" y="168" font-size="12" fill="#526477">Account governance and policy guardrails — no inventory workload</text>
+<rect x="48" y="204" width="375" height="441" rx="10" fill="#fff" stroke="#8b5db3" stroke-width="1.5"/>
+<text x="65" y="229" font-size="15" font-weight="700" fill="#65438d">SECURITY TOOLING ACCOUNT</text>
+<rect x="72" y="251" width="327" height="60" rx="7" fill="#f6effc" stroke="#b69ad4"/>
+<rect x="84" y="263" width="34" height="34" rx="5" fill="#8654a2"/><circle cx="101" cy="280" r="10" fill="none" stroke="#fff" stroke-width="2"/><path d="M101 273v7l5 3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+<text x="130" y="275" font-size="14" font-weight="700">Amazon EventBridge Scheduler</text><text x="130" y="293" font-size="12">Approved periodic inventory trigger</text>
+<path d="M235 311 V334" fill="none" stroke="#42566d" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text x="248" y="327" font-size="11" fill="#526477">1 · Invoke</text>
+<rect x="72" y="337" width="327" height="95" rx="7" fill="#fff4e6" stroke="#db9c57"/>
+<rect x="84" y="350" width="34" height="34" rx="5" fill="#d97818"/><path d="M91 361l7 6-7 6m12-12h8m-8 12h8" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="130" y="361" font-size="15" font-weight="700">AWS Lambda · Network inventory</text><text x="130" y="379" font-size="12">Execution role: NetworkPostureCollector</text><text x="86" y="405" font-size="12">Assume only approved member roles</text><text x="86" y="420" font-size="12">Enumerate accounts, Regions and pages</text>
+<path d="M235 432 V479" fill="none" stroke="#42566d" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text x="248" y="458" font-size="11" fill="#526477">5 · Persist findings</text>
+<rect x="72" y="482" width="327" height="77" rx="7" fill="#edf7ef" stroke="#76a983"/>
+<rect x="84" y="495" width="34" height="34" rx="5" fill="#438849"/><path d="M91 505h20l-3 15H94Z M91 505v-4q10-6 20 0v4" fill="none" stroke="#fff" stroke-width="1.7"/>
+<text x="130" y="506" font-size="14" font-weight="700">Amazon S3 · Evidence store</text><text x="130" y="525" font-size="12">Private, encrypted reports</text><text x="86" y="546" font-size="12">Account / Region / scan timestamp</text>
+<rect x="72" y="575" width="327" height="49" rx="6" fill="#f3f6f9" stroke="#cbd5df"/><text x="86" y="594" font-size="12" font-weight="700">Operational visibility</text><text x="86" y="611" font-size="11">CloudWatch Logs · record failures without credentials</text>
+<rect x="451" y="244" width="229" height="120" rx="9" fill="#fff" stroke="#b46b77" stroke-width="1.5"/>
+<rect x="466" y="259" width="34" height="34" rx="5" fill="#bb5366"/><path d="M483 266l10 4v8q0 7-10 12-10-5-10-12v-8Z" stroke="#fff" stroke-width="1.7" fill="none"/>
+<text x="510" y="272" font-size="15" font-weight="700">AWS STS</text><text x="510" y="290" font-size="12">AssumeRole</text><text x="466" y="319" font-size="12">Evaluates role trust and access</text><text x="466" y="336" font-size="12">Returns short-lived session credentials</text>
+<path d="M399 351 H435 V278 H451" stroke="#42566d" stroke-width="1.7" fill="none" marker-end="url(#arrow)"/><text x="424" y="235" font-size="11" fill="#526477">2 · Role request</text>
+<path d="M451 348 H439 V386 H399" stroke="#b65b12" stroke-width="1.7" stroke-dasharray="5 4" fill="none" marker-end="url(#orange)"/><text x="450" y="389" font-size="11" fill="#b65b12">3 · Temporary session</text>
+<rect x="708" y="204" width="444" height="441" rx="10" fill="#fff" stroke="#497b9d" stroke-width="1.5"/>
+<text x="725" y="229" font-size="15" font-weight="700" fill="#35627f">WORKLOAD ORGANIZATIONAL UNIT</text>
+<rect x="728" y="248" width="404" height="178" rx="8" fill="#f3f8fc" stroke="#9db7c9"/><text x="744" y="271" font-size="14" font-weight="700">Fulfillment account</text>
+<rect x="746" y="283" width="368" height="55" rx="6" fill="#fceff1" stroke="#d4a0aa"/><text x="759" y="303" font-size="13" font-weight="700">IAM role · NetworkInventoryReader</text><text x="759" y="320" font-size="11">Trust: exact collector role · EC2 Describe permissions</text>
+<path d="M930 338v14" stroke="#42566d" stroke-width="1.5" marker-end="url(#arrow)"/><rect x="746" y="354" width="368" height="50" rx="6" fill="#fff" stroke="#b5c5d2"/><text x="759" y="375" font-size="13" font-weight="700">Amazon EC2 · Network configuration</text><text x="759" y="391" font-size="11">Security groups and individual rule inventory</text>
+<rect x="728" y="441" width="404" height="178" rx="8" fill="#f3f8fc" stroke="#9db7c9"/><text x="744" y="464" font-size="14" font-weight="700">Analytics account</text>
+<rect x="746" y="476" width="368" height="55" rx="6" fill="#fceff1" stroke="#d4a0aa"/><text x="759" y="496" font-size="13" font-weight="700">IAM role · NetworkInventoryReader</text><text x="759" y="513" font-size="11">Trust: exact collector role · EC2 Describe permissions</text>
+<path d="M930 531v14" stroke="#42566d" stroke-width="1.5" marker-end="url(#arrow)"/><rect x="746" y="547" width="368" height="50" rx="6" fill="#fff" stroke="#b5c5d2"/><text x="759" y="568" font-size="13" font-weight="700">Amazon EC2 · Network configuration</text><text x="759" y="584" font-size="11">Security groups and individual rule inventory</text>
+<path d="M399 413 H695 V309 H746 M695 413 V503 H746" fill="none" stroke="#42566d" stroke-width="1.8" marker-end="url(#arrow)"/><text x="460" y="406" font-size="11" fill="#526477">4 · Signed read-only API calls</text>
+<path d="M746 393 H684 V452 H438 V425 H399 M746 586 H684 V452" fill="none" stroke="#b65b12" stroke-dasharray="5 4" stroke-width="1.6" marker-end="url(#orange)"/><text x="463" y="468" font-size="11" fill="#b65b12">Inventory results returned to collector</text>
+<text x="34" y="694" font-size="11" fill="#526477">Original engineering diagram · illustrative design, not deployed · custom service symbols (not official AWS icon assets)</text>
+<path d="M34 711h30" stroke="#42566d" stroke-width="1.6" marker-end="url(#arrow)"/><text x="73" y="715" font-size="11">Request / control flow</text><path d="M260 711h30" stroke="#b65b12" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#orange)"/><text x="299" y="715" font-size="11">Credentials / response flow</text>
+</g></svg>
