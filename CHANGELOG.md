@@ -2,6 +2,11 @@
 
 ## Unreleased — 2026-12-11
 
+- Record sanitized user-run AWS build execution evidence and extend the original CodeBuild exercise with phase diagnostics, private artifact controls and acceptance criteria.
+- Update public engineering progress while keeping repository-specific AWS validation pending.
+
+## Capability curriculum — 2026-12-11 (PR #4, merged)
+
 - Propose an original capability-based curriculum with cross-domain mapping, service lifecycle guidance and updated evidence rules.
 - Reconcile publication status with merged PRs #2 and #3.
 

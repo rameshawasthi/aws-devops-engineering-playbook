@@ -8,12 +8,13 @@ Updated: 2026-12-11 JST. Active sprint: 01 — SDLC Automation and CI/CD Enginee
 | GitHub integration | Verified | Read/write access; review workflow enabled |
 | Six applied domain notes | Published | PR #2 merged at e54ab10 |
 | Original SVG and visual standard | Published | PR #3 merged at 2de9325 |
-| Capability curriculum | Proposed for review | [Engineering curriculum](ENGINEERING-CURRICULUM.md) |
+| Capability curriculum | Published (PR #4) | [Engineering curriculum](ENGINEERING-CURRICULUM.md) |
 | Local application | Starter implemented | [Prior local validation](projects/01-cicd-delivery-platform/validation.md); user-run evidence pending |
-| CodeBuild + CloudWatch | Not executed | [First cloud lab](domains/01-sdlc-automation/labs/01-codebuild-cloudwatch.md), owner approval required |
+| Foundational CodeBuild execution | Successful build evidenced | [Sanitized evidence](learning-journal/2026-12-11-build-validation.md) |
+| Repository-specific CodeBuild + CloudWatch | Not executed | [First cloud lab](domains/01-sdlc-automation/labs/01-codebuild-cloudwatch.md), owner approval required |
 | CodePipeline and deployment | Design only | Add secure artifact access, source triggers and release validation incrementally |
 | IaC, resilience, monitoring, response, governance | Design notes | See domain indexes; implementation remains planned |
-| AWS resources | Not deployed by this workflow | No cloud cost incurred by documentation changes |
+| AWS resources | No resources deployed by assistant | User-run sandbox cleanup/cost unconfirmed |
 
 ## Decisions and risks
 
