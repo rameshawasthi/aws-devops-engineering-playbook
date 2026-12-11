@@ -6,7 +6,9 @@ Updated: 2026-12-11 JST. Active sprint: 01 — SDLC Automation and CI/CD Enginee
 |---|---|---|
 | Repository scaffolding and starter tutorials | Published | PR #1 merged; main commit 4611c61 |
 | GitHub integration | Verified | Read/write access; review workflow enabled |
-| Six applied domain notes | Prepared for review | Dedicated feature branch; not yet merged |
+| Six applied domain notes | Published | PR #2 merged at e54ab10 |
+| Original SVG and visual standard | Published | PR #3 merged at 2de9325 |
+| Capability curriculum | Proposed for review | [Engineering curriculum](ENGINEERING-CURRICULUM.md) |
 | Local application | Starter implemented | [Prior local validation](projects/01-cicd-delivery-platform/validation.md); user-run evidence pending |
 | CodeBuild + CloudWatch | Not executed | [First cloud lab](domains/01-sdlc-automation/labs/01-codebuild-cloudwatch.md), owner approval required |
 | CodePipeline and deployment | Design only | Add secure artifact access, source triggers and release validation incrementally |

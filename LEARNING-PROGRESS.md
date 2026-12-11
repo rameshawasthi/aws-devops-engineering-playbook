@@ -2,7 +2,7 @@
 
 Updated: 2026-12-11 JST. Private course completion and question-practice statistics are maintained outside this repository. Original engineering notes are not proof of user practical mastery.
 
-| Domain | Documentation on main (PR #1) | New material in this change | Implementation and validation |
+| Domain | Published foundation (PR #1) | Published applied notes (PR #2) | Implementation and validation |
 |---|---|---|---|
 | SDLC Automation | Seven foundation tutorials | Release gates, deployment hooks, regional artifacts | Local prototype validated by assistant in starter; AWS pending |
 | Configuration Management and IaC | Domain index | Infrastructure lifecycle and file inventory | Proposed; AWS pending |
@@ -11,7 +11,7 @@ Updated: 2026-12-11 JST. Private course completion and question-practice statist
 | Incident and Event Response | Domain index | Event-driven remediation and maintenance | Proposed; AWS pending |
 | Security and Compliance | Baseline security guidance | Identity, encryption, organization controls, replication and patching | Proposed; AWS pending |
 
-PR #1 was merged into main at commit 4611c61. The six applied notes in this change are proposals until reviewed and merged. No new user-run AWS lab evidence was received.
+PR #1 was merged into main at commit 4611c61. The six applied notes were published by PR #2 at e54ab10; original SVG and diagram standards were published by PR #3 at 2de9325. The [capability curriculum](ENGINEERING-CURRICULUM.md) is a proposed roadmap, not completed study. No new user-run AWS lab evidence was received.
 
 ## Progress rules
 
@@ -20,7 +20,7 @@ Track study, documentation, implementation, validation and publication independe
 ## Weekly engineering review (partial, week ending 2026-12-13 JST)
 
 - Published foundation: seven tutorials, domain indexes, roadmap, local prototype and lab plan.
-- Review batch: six additional applied engineering notes with original diagrams, implementation examples and acceptance criteria.
+- Published: six additional applied engineering notes with original diagrams, implementation examples and acceptance criteria.
 - Cloud implementation: no new verified results; LAB-S01-01 remains first priority.
 - Next: reproduce local tests, authorize sandbox costs, run CodeBuild success/failure tests, then add Lambda release validation.
 - [Journal template](learning-journal/README.md)

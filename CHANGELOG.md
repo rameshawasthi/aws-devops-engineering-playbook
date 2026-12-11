@@ -2,6 +2,15 @@
 
 ## Unreleased — 2026-12-11
 
+- Propose an original capability-based curriculum with cross-domain mapping, service lifecycle guidance and updated evidence rules.
+- Reconcile publication status with merged PRs #2 and #3.
+
+## Original architecture artwork — 2026-12-11 (PR #3, merged)
+
+- Publish original SVG and visual authoring standard.
+
+## Applied engineering notes — 2026-12-11 (PR #2, merged)
+
 - Add six applied domain notes covering release engineering, infrastructure lifecycle, recovery, observability, incident response and multi-account governance.
 - Link notes from each existing domain index and extend project 01 backlog.
 - Reconcile project and publication status with the verified PR #1 merge.

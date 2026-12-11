@@ -7,6 +7,7 @@ An independently authored engineering portfolio for designing, implementing, val
 
 ## Start here
 
+- [Engineering capability curriculum](ENGINEERING-CURRICULUM.md) — original domain map, practical outcomes and current service lifecycle guidance.
 - [Engineering roadmap](ROADMAP.md) — sequenced projects and exit criteria.
 - [Learning progress](LEARNING-PROGRESS.md) — public engineering evidence, not private training history.
 - [Project status](PROJECT-STATUS.md) — delivery state, risks, validation and next actions.

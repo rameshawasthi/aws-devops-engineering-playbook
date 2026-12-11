@@ -18,3 +18,6 @@ Daily: review evidence, identify gaps, prepare learning and implementation tasks
 
 ## Original architecture artwork
 Use the [visual authoring standard](architecture/README.md). Never publish course or exam screenshots, question wording, option letters, answer keys, provider branding or lightly modified copies of third-party figures. Use official service names, original fictional requirements, independently composed diagrams and authorized icons; record provenance. Prefer repository-local SVG with descriptive alt text, retaining Mermaid where useful. Check diagram labels, flow and rendering before approving publication; distinguish proposed architecture from deployed systems.
+
+## Curriculum maintenance
+Use the [engineering capability curriculum](ENGINEERING-CURRICULUM.md) and current official exam objectives as the public learning structure. Private lesson evidence and practice results guide gap analysis only. Do not reconstruct third-party course sequencing or exam content in public notes. Reuse existing tutorials, verify service lifecycle and record study, implementation and validation separately. Publish original English engineering outcomes after review.
