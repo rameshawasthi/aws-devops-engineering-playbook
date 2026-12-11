@@ -1,6 +1,6 @@
 # LAB-01 — CodeBuild and CloudWatch Logs
 
-Status: **not executed on AWS**. Requires owner authorization before creating resources or starting a build. Use a personal sandbox only. Proposed region: Tokyo (`ap-northeast-1`). Verify current regional support, compute prices, account identity and budget. Never share account IDs, role ARNs, tokens or raw logs in public evidence.
+Status: **repository-specific exercise not executed on AWS**. A separate user-run sandbox demonstrated foundational build execution; see checkpoint below. Requires owner authorization before creating resources or starting a build. Use a personal sandbox only. Proposed region: Tokyo (`ap-northeast-1`). Verify current regional support, compute prices, account identity and budget. Never share account IDs, role ARNs, tokens or raw logs in public evidence.
 
 ## Objectives and prerequisites
 
@@ -46,3 +46,66 @@ On a separate temporary feature branch, add an intentionally failing unit test (
 Check connection grant, exact revision, image/runtime compatibility, IAM and log group region. If an artifact fails to upload, check S3 path, role and encryption policy. After evidence capture, stop active builds, delete only the dedicated project, empty versioned artifact bucket including old versions/delete markers, delete dedicated bucket and log group, remove dedicated role and connection only if not shared. Check AWS billing and resource inventory. Do not delete unrelated resources or shared connections.
 
 References: [Create project](https://docs.aws.amazon.com/codebuild/latest/userguide/create-project.html), [GitHub App connection](https://docs.aws.amazon.com/codebuild/latest/userguide/connections-github-app.html), [Build details](https://docs.aws.amazon.com/codebuild/latest/userguide/view-build-details.html), [Buildspec](https://docs.aws.amazon.com/codebuild/latest/userguide/build-spec-ref.html), [Pricing](https://aws.amazon.com/codebuild/pricing/).
+
+
+## Build execution and evidence interpretation
+
+A fictional order-status service needs a traceable package before any release is authorized. The following is the intended independent build architecture, not a diagram of the external training environment.
+
+```mermaid
+flowchart LR
+  G[Reviewed Git revision] --> C[CodeBuild managed container]
+  R[Dedicated IAM service role] -. Scoped permissions .-> C
+  C --> T[Run tests]
+  T --> Q{Tests pass?}
+  Q -- Yes --> P[Package and verify SHA-256]
+  P --> S[Private S3 artifact store]
+  Q -- No --> X[Mark build failed]
+  C --> L[CloudWatch log stream]
+  L --> O[Engineer investigates phase and exit code]
+  S --> V{Successful build and matching checksum?}
+  V -- Yes --> N[Eligible for future release]
+  V -- No --> X
+```
+
+### Runtime and build phases
+
+A managed image contains an operating system and supported tools; the runtime selection chooses the language version inside that environment. The buildspec defines commands. For Java, Maven's pom.xml describes project dependencies, plugins and build metadata; a JAR is a packaged Java archive. For this repository, the root buildspec runs Python tests and creates a ZIP instead. Do not assume a Java build tested this Python application.
+
+CodeBuild manages submission, queueing, provisioning and source download before executing buildspec phases (install, pre_build, build and post_build). Artifact upload and finalization follow. A successful INSTALL phase may contain no custom commands. Read the test summary and exit status rather than infer coverage from the phase name.
+
+### Read-only evidence collection
+
+After an authorized build, use an existing build ID, actual Region and permitted operator credentials. These commands are examples, not executed by this documentation change.
+
+```bash
+: "${BUILD_ID:?Set an existing authorized build ID}"
+: "${REGION:?Set the build Region}"
+aws codebuild batch-get-builds --ids "$BUILD_ID" --region "$REGION" \
+  --query 'builds[0].{status:buildStatus,phases:phases[*].{phase:phaseType,status:phaseStatus,seconds:durationInSeconds},logs:logs.{group:groupName,stream:streamName},artifact:artifacts.location}'
+```
+
+Open the returned CloudWatch log group/stream in the console, or use:
+
+```bash
+: "${LOG_GROUP:?Set the observed group name}"
+: "${LOG_STREAM:?Set the observed stream name}"
+aws logs get-log-events --log-group-name "$LOG_GROUP" \
+  --log-stream-name "$LOG_STREAM" --region "$REGION" --limit 50
+```
+
+Inspect the complete relevant test and packaging messages. Do not publish raw output. For a dedicated authorized bucket, check `aws s3api get-public-access-block --bucket "$ARTIFACT_BUCKET"` and `aws s3api get-bucket-encryption --bucket "$ARTIFACT_BUCKET"` after setting the bucket variable. These settings do not alone prove least privilege; inspect IAM and bucket policy as well. Keep all four Block Public Access controls enabled; authorized role-based access does not require public access.
+
+| Symptom | Investigation | Expected correction |
+|---|---|---|
+| Source download fails | Source revision, permissions, region, object key or connection | Retrieve exact reviewed source |
+| Runtime initialization fails | Image and runtime compatibility | Select supported image/runtime combination |
+| Build command fails | First failed command and exit status | Fix code or build configuration and rerun |
+| Logs unavailable | Logging status, region, role permissions, group/stream | Verify actual log delivery |
+| Artifact absent or rejected | Output path, S3 access, encryption, build status, checksum | Rebuild verified artifact; do not promote failed build |
+
+AWS documents that artifact upload is attempted even after BUILD failure. Gate release on successful status, trusted revision and checksum; a file existing in S3 is insufficient. See [phase transitions](https://docs.aws.amazon.com/codebuild/latest/userguide/view-build-details-phases.html), [runtime matrix](https://docs.aws.amazon.com/codebuild/latest/userguide/available-runtimes.html), [CloudWatch monitoring](https://docs.aws.amazon.com/codebuild/latest/userguide/monitoring-builds.html), [S3 public access controls](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html), and [troubleshooting](https://docs.aws.amazon.com/codebuild/latest/userguide/troubleshooting.html).
+
+## Foundational execution checkpoint
+
+A user-run learning sandbox demonstrated a successful build, visible CodeBuild logs and a stored Java artifact. See the [sanitized engineering evidence](../../../learning-journal/2026-12-11-build-validation.md). This is separate from the repository-specific Python lab and does not close its acceptance criteria above. Direct CloudWatch stream verification, test report, failed-build gate, checksum and cleanup remain open.

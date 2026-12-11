@@ -1,6 +1,6 @@
 # Project 01 — Secure CI/CD Delivery Platform
 
-Status: local prototype prepared; AWS architecture proposed. Fictional business: a retail order-tracking team needs auditable, repeatable releases and controlled rollback. The sample health endpoint is intentionally small so the project focuses on delivery engineering rather than application complexity.
+Status: local prototype prepared; AWS architecture proposed. A separate user-run foundational build succeeded; this project's AWS execution remains pending. Fictional business: a retail order-tracking team needs auditable, repeatable releases and controlled rollback. The sample health endpoint is intentionally small so the project focuses on delivery engineering rather than application complexity.
 
 ## Target architecture (planned)
 
@@ -38,7 +38,7 @@ The diagram expresses a future design, not provisioned infrastructure. CodeDeplo
 | Increment | Scope | Acceptance | State |
 |---|---|---|---|
 | 0 | Python handler, tests, reproducible ZIP | Local tests and checksum | See validation |
-| 1 | CodeBuild and CloudWatch Logs | Success/failure + log evidence | Pending |
+| 1 | CodeBuild and CloudWatch Logs | Success/failure + log evidence | Foundational build success observed; original project pending |
 | 2 | CodeArtifact | Controlled dependency and denied access tests | Planned |
 | 3 | CodePipeline source/build | Trace commit to artifact, failed test blocks progression | Planned |
 | 4 | SAM/CloudFormation and Lambda staging | Smoke test against test function, same artifact promotion | Planned |
@@ -75,3 +75,8 @@ These notes extend the delivery platform without expanding the first lab's cost 
 | 7 | Cross-account and regional expansion | Least privilege, encrypted artifacts and separately tested recovery | [Governance](../../domains/06-security-and-compliance/01-multi-account-governance-patterns.md) |
 
 ECS green validation, EC2 deployment hooks, Aurora, AFT, File Gateway and organization-level security remain separate later exercises; do not create their resources merely to complete the first sprint.
+
+
+## Foundational build checkpoint
+
+[Sanitized evidence](../../learning-journal/2026-12-11-build-validation.md) records transferable user-run build skills. The actual sandbox used Java and S3 source; our independent Python/GitHub implementation still requires its own cloud validation. Do not promote the original project's milestone to complete until its acceptance criteria pass.

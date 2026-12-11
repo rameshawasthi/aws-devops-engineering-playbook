@@ -25,9 +25,9 @@ Git and GitHub Actions; Linux and networking; Python and Bash; Terraform and CDK
 | ID | Deliverable | State |
 |---|---|---|
 | S01-01 | Repository governance and domain indexes | Published |
-| S01-02 | Original SDLC, source control, build, package and image tutorials | Draft prepared |
+| S01-02 | Original SDLC, source control, build, package and image tutorials | Published |
 | S01-03 | Local health handler, tests, packaged ZIP and SHA-256 verification | Local validation recorded separately |
-| S01-04 | CodeBuild success/failure and CloudWatch Logs lab | Pending owner approval and AWS execution |
+| S01-04 | CodeBuild success/failure and CloudWatch Logs lab | Foundational build success evidenced; original exercise and remaining checks pending |
 | S01-05 | CodeArtifact dependency policy and package experiment | Planned |
 | S01-06 | GitHub connection and CodePipeline source/build integration | Planned |
 | S01-07 | Lambda test environment, smoke tests, approval, version/alias and rollback | Planned |
