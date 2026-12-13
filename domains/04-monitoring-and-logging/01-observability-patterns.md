@@ -73,3 +73,30 @@ Lab extension: publish synthetic build/application logs, query known error count
 - [ECS awslogs](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_awslogs.html)
 - [DynamoDB Auto Scaling](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/AutoScaling.html)
 - [ASG lifecycle hooks](https://docs.aws.amazon.com/autoscaling/ec2/userguide/lifecycle-hooks-overview.html)
+
+## Centralized investigation and durable evidence
+
+A fictional field-service platform has separate application accounts and a monitoring account. Use same-Region CloudWatch cross-account observability links for authorized investigation; choose cross-Region centralization or a durable archive explicitly when required. Sharing telemetry for queries is not equivalent to copying it to an archive.
+
+```mermaid
+flowchart LR
+  A[Application account logs] --> Q[Monitoring account queries]
+  B[Worker account logs] --> Q
+  A --> F[Subscription and Firehose]
+  B --> F
+  F --> S[Private S3 archive]
+  S --> T[Athena retrospective analysis]
+  Q --> I[Incident evidence]
+```
+
+Correlate a sanitized request identifier across application logs and OpenTelemetry traces. VPC Flow Logs describe network flows, not authenticated user identity or complete HTTP requests; use correct source fields and account for best-effort delivery. For file access reports, S3 server access logs plus Athena can answer retrospective questions, but delayed/best-effort delivery and shared identities limit precision. For ongoing archival use subscriptions and an appropriate delivery destination rather than repetitive export jobs. Retention, access, data classification and audit requirements apply at both source and archive.
+
+For existing JSON logs with a numeric duration field, use Logs Insights:
+```text
+fields @timestamp, service, duration_ms
+| filter ispresent(duration_ms)
+| stats count() as requests, pct(duration_ms, 95) as p95 by service
+```
+Run over a bounded time range in authorized groups; confirm schema and known synthetic values first. If data is missing, verify sink/link scope, Region, log-group selection, agent delivery and retention. Test known events, cross-account access denial and archival delivery separately. Query scanned bytes, ingestion, retention, Firehose and archive requests drive costs. No cloud logs queried in this change.
+
+[Cross-account methods](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Cross-Account-Methods.html) · [Source links](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Unified-Cross-Account-Setup.html) · [Export caveats](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/S3Export.html).

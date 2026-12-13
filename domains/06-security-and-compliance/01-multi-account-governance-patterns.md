@@ -117,3 +117,17 @@ Sprint 01 applies secure build roles and artifact controls first. Sprint 06 late
 - [Replication requirements](https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-requirements.html)
 - [Encrypted object replication](https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-config-for-kms-objects.html)
 - [Alternative patch sources](https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager-alternative-source-repository.html)
+
+## Verification of organization-wide controls
+
+A fictional equipment service requires a reviewable evidence baseline for storage encryption, access and vulnerabilities. Use organization Config rules or conformance packs for evaluations, StackSets/Control Tower for recorder onboarding, and aggregation for visibility. Confirm recording is enabled in target accounts and Regions before relying on organization rules; a missing evaluation is not compliant. SCPs limit member-account authority but do not enable recorders or grant permissions. Protect audit resources without unintentionally blocking approved team-owned controls. Validate on a sandbox OU; no organization changes authorized.
+
+For CloudFormation deployment, scope iam:PassRole to a specific service role and service, as well as the permitted stack operations and template paths. Once assigned, a stack service role may be used by later authorized stack operators even without their own PassRole; restrict who can operate those stacks. For S3 encryption policies distinguish default at-rest encryption from mandated customer-managed KMS keys. Inspect EBS encryption separately; existing unencrypted volumes require planned migration, not an in-place toggle.
+
+Inspector coverage is not synonymous with OS login auditing. Current EC2 scanning supports hybrid agent-based and eligible agentless approaches; when agent-based coverage fails, verify SSM registration, agent, identity and endpoint connectivity. For login events collect authorized OS audit logs separately. For hardcoded credentials stop use, revoke/rotate according to incident procedure, remove them from code and assess history exposure. Never assume deletion from HEAD removes prior exposure.
+
+Read-only check: `aws configservice describe-configuration-recorder-status --region "$REGION"` and `aws inspector2 list-coverage --region "$REGION"` with scoped authorized identity. For EC2 S3 AccessDenied, inspect instance profile, S3 policy, endpoint policy, KMS key and explicit denies; for overlapping VPC CIDRs evaluate PrivateLink service exposure instead of overlapping routed peering. For release storage controls see [protected supply chain](../01-sdlc-automation/04-artifact-management.md#protected-supply-chain-delivery-boundary-and-release-evidence).
+
+Test missing recorder, denied role, synthetic noncompliance and alert delivery; remediation is a separate approved step. Costs include Config recording/evaluations, Inspector scanning, log retention and endpoint charges. No cloud controls executed.
+
+[Config concepts](https://docs.aws.amazon.com/config/latest/developerguide/config-concepts.html) · [Organization conformance pack prerequisites](https://docs.aws.amazon.com/config/latest/developerguide/conformance-pack-organization-apis.html) · [Inspector EC2 scanning](https://docs.aws.amazon.com/inspector/latest/user/scanning-ec2.html).

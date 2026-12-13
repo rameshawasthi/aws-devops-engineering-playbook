@@ -34,3 +34,7 @@ Git and GitHub Actions; Linux and networking; Python and Bash; Terraform and CDK
 | S01-08 | Image Builder and alternative EC2/ECS release patterns | Planned |
 
 [Domain 1 objectives](https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain1.html)
+
+## Current sprint acceptance refinement — 2026-12-13
+
+Before release integration, verify trusted artifact identity, negative build outcome, private storage and scoped access. See [supply chain design](domains/01-sdlc-automation/04-artifact-management.md). Regional, container, multi-account and governance exercises remain separately planned; no new cloud execution.

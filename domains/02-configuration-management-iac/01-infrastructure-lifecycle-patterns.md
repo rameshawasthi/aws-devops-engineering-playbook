@@ -68,3 +68,24 @@ Sprint 02 will provision the first Lambda delivery resources with SAM/CloudForma
 - [Custom resources](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-custom-resources.html)
 - [RefreshCache API](https://docs.aws.amazon.com/storagegateway/latest/APIReference/API_RefreshCache.html)
 - [Gateway monitoring](https://docs.aws.amazon.com/filegateway/latest/files3/monitoring-file-gateway.html)
+
+## Governed self-service and stack recovery
+
+A fictional engineering test platform provides approved isolated environments. Service Catalog publishes versioned products with launch constraints; service-managed StackSets distribute account baselines to selected OUs and Regions with automatic deployment. Control Tower lifecycle customization (CfCT or AFT according to the account workflow) manages account-specific baselines. These mechanisms complement rather than replace one another. Restrict direct provisioning paths and Region permissions if mandatory policy must be enforced.
+
+```mermaid
+flowchart LR
+  R[Reviewed template] --> C[Catalog product version]
+  C --> L[Scoped launch role]
+  L --> E[Developer environment stack]
+  O[Organization OU] --> S[Service-managed StackSet]
+  S --> B[Member account baseline]
+  E --> V[Change set and drift review]
+  B --> V
+```
+
+Use nested stacks for reusable components and same-account/Region exports for shared network outputs; avoid coupling unrelated environments to an export that cannot be changed while imported. Review replacements before applying a change set. For instance bootstrap, cfn-init applies template metadata; cfn-hup can react to metadata changes when configured and running. Prefer immutable replacement where practical. For golden images publish approved regional AMI IDs through scoped Parameter Store paths; validate the image exists and is accessible in that Region before launch. Hybrid patching requires managed-node registration, agent/connectivity and approved maintenance windows.
+
+Run `aws cloudformation describe-stack-events --stack-name "$STACK" --region "$REGION"` with authorized values. For UPDATE_ROLLBACK_FAILED, fix the blocking resource or permission first, then use ContinueUpdateRollback only with approval. Skipping eligible failed rollback resources is a last resort; reconcile their real state with the template before the next update. Do not skip blindly. Test an isolated failed update and document recovery; for StackSets inspect operation and stack-instance status, not only the parent result. Costs include provisioned resources, Config and patch infrastructure. Delete only disposable environments, respecting retention. No cloud exercise executed.
+
+[Launch constraints](https://docs.aws.amazon.com/servicecatalog/latest/adminguide/constraints-launch.html) · [StackSet auto deployment](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-orgs-manage-auto-deployment.html) · [Rollback recovery](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-continueupdaterollback.html).

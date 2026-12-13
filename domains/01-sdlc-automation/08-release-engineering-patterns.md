@@ -118,3 +118,36 @@ Next increment: complete LAB-S01-01, then add SAM alias tests; defer ECS/EC2 and
 - [Change detection](https://docs.aws.amazon.com/codepipeline/latest/userguide/change-detection-methods.html)
 - [Cross-Region actions](https://docs.aws.amazon.com/codepipeline/latest/userguide/actions-create-cross-region.html)
 - [Beanstalk environment swap](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.CNAMESwap.html)
+
+## Coordinated release of independent components
+
+A fictional maintenance scheduling platform has a background worker and an API. Validate both from a reviewed revision, run independent checks concurrently, then require a shared release decision. Keep output artifact names unique. Equal runOrder values within a CodePipeline stage allow concurrent actions; a greater value creates a dependency barrier. This differs from pipeline executionMode, which controls separate executions.
+
+```mermaid
+flowchart TD
+  S[Reviewed revision] --> A[Worker checks]
+  S --> B[API checks]
+  A --> G[Combined evidence review]
+  B --> G
+  G --> C[Inspect infrastructure change set]
+  C --> P{Approve exact revision}
+  P -- Yes --> D[Execute change set and staged release]
+  P -- No --> X[Stop]
+  D --> H[Health validation and rollback decision]
+```
+
+Illustrative action ordering (not a full pipeline declaration):
+| Action | Stage | runOrder | Output |
+|---|---|---:|---|
+| WorkerTests | Verify | 1 | WorkerEvidence |
+| ApiTests | Verify | 1 | ApiEvidence |
+| Integration | Verify | 2 | ReleaseEvidence |
+| PreviewChanges | Prepare | 1 | Reviewed change set identifier |
+| ReleaseApproval | Approve | 1 | Human decision |
+| Apply and deploy | Release | 1 then 2 | Deployment evidence |
+
+PR checks should bind to the specific revision and run again on updates; an informational badge or comment does not enforce a merge gate. For GitHub, use required status checks after owner approval of branch settings. Keep untrusted PR builds away from production credentials. External quality checks invoked by Lambda must report the CodePipeline job result; asynchronous checks need completion orchestration rather than treating HTTP acceptance as success. Use approved test targets only. For EC2, preserve old capacity during blue/green and explicitly define termination wait, cost and rollback limits. For ECS or Lambda use the respective hook contract already documented above. API Gateway SDK generation is a separate versioned publication action, not proof of API deployment success.
+
+Read-only inspection: `aws codepipeline list-action-executions --pipeline-name "$PIPELINE" --region "$REGION"` (set authorized values). If downstream action never starts, inspect earlier action state, runOrder, artifact names and approval. If AllowTraffic fails, inspect listener and target health, routing, agent/hook callback as appropriate; do not force traffic to unhealthy targets. Validate failure of either branch, stale approval, and a successful release. Cost: concurrent build minutes and duplicate fleet capacity. Cleanup only dedicated test revisions and environments. No cloud execution claimed.
+
+[Action declaration](https://docs.aws.amazon.com/codepipeline/latest/userguide/action-requirements.html) · [Pipeline execution behavior](https://docs.aws.amazon.com/codepipeline/latest/userguide/concepts-how-it-works.html).
