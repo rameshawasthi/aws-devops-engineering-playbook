@@ -27,4 +27,4 @@ Track study, documentation, implementation, validation and publication independe
 
 ## December 13 design checkpoint
 
-See [engineering review](learning-journal/2026-12-13-engineering-review.md). Secure delivery and operational concepts reviewed; seven canonical notes extended for review across the six domains. No new user-run cloud validation. Track artifact identity, negative tests, direct logs and cleanup independently. PR #5 published foundational build evidence at 55197c2.
+See [engineering review](learning-journal/2026-12-13-engineering-review.md). Secure delivery and operational concepts reviewed; seven canonical notes extended across the six domains and published via merged PR #7. No new user-run cloud validation. Track artifact identity, negative tests, direct logs and cleanup independently. PR #5 published foundational build evidence at 55197c2. The canonical [artifact management tutorial](domains/01-sdlc-automation/04-artifact-management.md) is the single reference for secure delivery; proposed authorization matrix, protected manifest and negative access tests are pending consolidation review. Implementation and validation remain unchanged.
