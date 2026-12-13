@@ -80,3 +80,7 @@ ECS green validation, EC2 deployment hooks, Aurora, AFT, File Gateway and organi
 ## Foundational build checkpoint
 
 [Sanitized evidence](../../learning-journal/2026-12-11-build-validation.md) records transferable user-run build skills. The actual sandbox used Java and S3 source; our independent Python/GitHub implementation still requires its own cloud validation. Do not promote the original project's milestone to complete until its acceptance criteria pass.
+
+## Artifact security checkpoint — 2026-12-13 JST
+
+[Secure build and artifact trust boundaries](../../domains/01-sdlc-automation/09-artifact-security.md) defines proposed source, build-network, runtime, storage and role controls. After LAB-S01-01, add a protected release manifest and scoped negative permission tests; defer multi-account KMS and the ECR/EKS variant until separately approved. No change to implementation or validation status.

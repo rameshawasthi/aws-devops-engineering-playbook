@@ -24,3 +24,5 @@ Project: Secure delivery pipeline.
 ## Applied engineering notes
 
 - [release engineering patterns](08-release-engineering-patterns.md) — design patterns, examples, validation plan and official references.
+
+- [Secure build and artifact trust boundaries](09-artifact-security.md) — private builds, artifact integrity and cross-account authorization (design and validation plan).

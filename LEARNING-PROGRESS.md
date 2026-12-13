@@ -24,3 +24,9 @@ Track study, documentation, implementation, validation and publication independe
 - Cloud implementation: successful user-run foundational build and S3 output evidenced. Repository-specific LAB-S01-01 remains first priority.
 - Next: verify direct log stream and cleanup; reproduce local tests, authorize personal sandbox costs, run original CodeBuild success/failure tests, then add Lambda release validation.
 - [Journal template](learning-journal/README.md)
+
+## 2026-12-13 JST — artifact security design checkpoint
+
+- Draft engineering extension: [secure build and artifact trust boundaries](domains/01-sdlc-automation/09-artifact-security.md), covering network/runtime controls, artifact identity and cross-account authorization.
+- Implementation and validation: unchanged; repository-specific LAB-S01-01 pending. No new AWS build or deployment evidence.
+- Next: verify existing build/log evidence and sandbox cleanup, then complete the lab before adding a release manifest and negative permission tests. Publication remains subject to owner review.
