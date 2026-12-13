@@ -1,6 +1,6 @@
 # Learning progress — public engineering evidence
 
-Updated: 2026-12-11 JST. Private course completion and question-practice statistics are maintained outside this repository. Original engineering notes are not proof of user practical mastery.
+Updated: 2026-12-13 JST. Private course completion and question-practice statistics are maintained outside this repository. Original engineering notes are not proof of user practical mastery.
 
 | Domain | Published foundation (PR #1) | Published applied notes (PR #2) | Implementation and validation |
 |---|---|---|---|
@@ -24,3 +24,7 @@ Track study, documentation, implementation, validation and publication independe
 - Cloud implementation: successful user-run foundational build and S3 output evidenced. Repository-specific LAB-S01-01 remains first priority.
 - Next: verify direct log stream and cleanup; reproduce local tests, authorize personal sandbox costs, run original CodeBuild success/failure tests, then add Lambda release validation.
 - [Journal template](learning-journal/README.md)
+
+## December 13 design checkpoint
+
+See [engineering review](learning-journal/2026-12-13-engineering-review.md). Secure delivery and operational concepts reviewed; seven canonical notes extended for review across the six domains. No new user-run cloud validation. Track artifact identity, negative tests, direct logs and cleanup independently. PR #5 published foundational build evidence at 55197c2.

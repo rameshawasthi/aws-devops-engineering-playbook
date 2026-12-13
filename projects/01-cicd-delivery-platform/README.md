@@ -80,3 +80,7 @@ ECS green validation, EC2 deployment hooks, Aurora, AFT, File Gateway and organi
 ## Foundational build checkpoint
 
 [Sanitized evidence](../../learning-journal/2026-12-11-build-validation.md) records transferable user-run build skills. The actual sandbox used Java and S3 source; our independent Python/GitHub implementation still requires its own cloud validation. Do not promote the original project's milestone to complete until its acceptance criteria pass.
+
+## Protected release acceptance extension — 2026-12-13
+
+See [protected supply chain](../../domains/01-sdlc-automation/04-artifact-management.md#protected-supply-chain-delivery-boundary-and-release-evidence). Before advancing to deployment, capture reviewed revision, build status, exact object version and trusted checksum; test a failed build and denied access. Later container release requires image digest and scan policy. Parallel checks must converge before approval. Cross-account action roles, VPC endpoints/NAT, regional recovery and organization controls are separate future increments. No cloud deployment or new test result asserted.

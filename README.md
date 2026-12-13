@@ -14,6 +14,8 @@ An independently authored engineering portfolio for designing, implementing, val
 - [Contributor and agent rules](AGENTS.md) | [Security](SECURITY.md) | [Changelog](CHANGELOG.md)
 - [Sprint 01](projects/01-cicd-delivery-platform/README.md) | [First CodeBuild lab](domains/01-sdlc-automation/labs/01-codebuild-cloudwatch.md)
 
+- [Protected release supply chain](domains/01-sdlc-automation/04-artifact-management.md#protected-supply-chain-delivery-boundary-and-release-evidence) — design and validation guide.
+
 ## Exam-aligned curriculum
 
 | Domain | Exam weight | Navigation |

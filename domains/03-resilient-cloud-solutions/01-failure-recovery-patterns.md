@@ -53,3 +53,25 @@ Extend project 01 after a verified CI/CD build with release health and a separat
 - [Aurora cluster endpoint](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Endpoints.Cluster.html)
 - [Retired AWS services](https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html)
 - [SQS redrive](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-configure-dead-letter-queue-redrive.html)
+
+## Regional continuity and recovery budgets
+
+A fictional equipment telemetry platform separates globally shared device metadata from location-restricted service records. Deploy regional application stacks and choose the data replication strategy per dataset. Do not replicate restricted records merely to reduce latency. Measure recovery with synthetic traffic and a stated RTO/RPO target.
+
+```mermaid
+flowchart TD
+  U[Clients] --> D[Route 53 health-aware DNS]
+  D --> A[Regional application A]
+  D --> B[Regional application B]
+  A --> M[Shared metadata replica A]
+  B --> N[Shared metadata replica B]
+  M <-->|Approved replication| N
+  A --> L[Local regulated records A]
+  B --> K[Local regulated records B]
+```
+
+For DynamoDB global tables select an available consistency mode and account for conflict semantics and Region constraints. For Aurora Global Database, distinguish planned switchover from unplanned failover which can lose recent writes. Confirm lag, writer readiness and client reconnection; prevent two writers in independent promotion workflows. Route 53 weighted routing approximates DNS response distribution, not exact request percentages. Test caching and endpoint health. For classic zonal NAT gateways align private subnet routes with the same AZ; current regional NAT gateways also provide automatic multi-AZ expansion, so the older claim that all NAT gateways are single-AZ is incomplete. Evaluate availability and charges before choosing. EC2 system-status recovery addresses supported underlying-host failures; it is not a substitute for redundant application capacity. Warm pools reduce startup time but lifecycle readiness checks still matter.
+
+For streaming continuity inspect Kinesis consumer lag (GetRecords.IteratorAgeMilliseconds for shared-throughput consumers) against retention and processing capacity. Increasing retention buys time for unexpired records; it neither restores expired records nor fixes a slow consumer. Test a bounded synthetic backlog and duplicate-safe processing. Read-only example: `aws kinesis describe-stream-summary --stream-name "$STREAM" --region "$REGION"`. For regional DR check replica lag, health check, application reconnect, quotas and data residency; failback must be tested separately. Costs: replicated data, regional compute, NAT, retention and transfer. No recovery measurements or deployment claimed.
+
+[Regional NAT gateways](https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateways-regional.html) · [Aurora Global Database recovery](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database-disaster-recovery.html) · [Kinesis consumer troubleshooting](https://docs.aws.amazon.com/streams/latest/dev/troubleshooting-consumers.html) · [Retention](https://docs.aws.amazon.com/streams/latest/dev/kinesis-extended-retention.html).

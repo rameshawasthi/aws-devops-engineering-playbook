@@ -64,3 +64,36 @@ Integrate later with pipeline failure and release rollback notifications in proj
 - [AWS Health events](https://docs.aws.amazon.com/eventbridge/latest/ref/events-ref-health.html)
 - [Systems Manager Automation](https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-automation.html)
 - [EventBridge retries and DLQ](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-rule-retry-policy.html)
+
+## Release event routing and bounded recovery
+
+A fictional platform operations team needs a single release incident feed and explicit remediation authorization. Monitor native pipeline state events and approval action events rather than embedding chat calls in every build. Distinguish an approval rejection from a runtime failure. For a custom webhook use a formatter with a protected secret, bounded retries and duplicate suppression. Do not place tokens in logs.
+
+```mermaid
+flowchart LR
+  P[Pipeline state events] --> E[EventBridge]
+  E --> Q[Durable queue]
+  Q --> F[Formatter and deduplication]
+  F --> N[Operations notification]
+  Q --> D[DLQ on repeated failure]
+  N --> H[Authorized engineer]
+  H --> S[Scoped SSM runbook]
+  S --> V[Verify service recovery]
+```
+
+Example observation-only EventBridge pattern (substitute approved pipeline name):
+```json
+{
+  "source": ["aws.codepipeline"],
+  "detail-type": ["CodePipeline Action Execution State Change"],
+  "detail": {
+    "pipeline": ["equipment-release"],
+    "state": ["FAILED"]
+  }
+}
+```
+A separate rule can observe approval STARTED events and filter category Approval; inspect actual event payloads before enabling. For EC2 scaling failures monitor launch failure events and operator notification. For manually accessed fleet instances, collect OS login evidence, mark a timestamp and perform an authorized health/capacity check and drain before replacement. A daily schedule alone is not a hard deadline guarantee. Never terminate or disable identities solely on an unvalidated event. SSM Automation restart requires managed-node health, scoped permissions, timeouts and post-action checks.
+
+Test a synthetic failure and duplicate, verify one logical notification, then inspect queue age, target failures, DLQ and notification delivery. No actual webhook or remediation executed. Costs include event targets, queue, Lambda, logs and automation. Remove synthetic test rules only after evidence review.
+
+[CodePipeline event types](https://docs.aws.amazon.com/codepipeline/latest/userguide/detect-state-changes-cloudwatch-events.html) · [Existing event-pattern guidance](01-event-driven-remediation.md#validation-and-troubleshooting).

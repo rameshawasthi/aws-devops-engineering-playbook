@@ -1,6 +1,11 @@
 # Changelog
 
-## Unreleased — 2026-12-11
+## Unreleased — 2026-12-13
+
+- Extend seven existing tutorials across six domains; add original protected-release SVG, practical diagnostic examples and release acceptance criteria.
+- Record design review without claiming cloud execution.
+
+## First build evidence — 2026-12-11 (PR #5, merged)
 
 - Record sanitized user-run AWS build execution evidence and extend the original CodeBuild exercise with phase diagnostics, private artifact controls and acceptance criteria.
 - Update public engineering progress while keeping repository-specific AWS validation pending.
