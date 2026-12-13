@@ -1,6 +1,11 @@
 # Changelog
 
-## Unreleased — 2026-12-13
+## Unreleased — artifact security consolidation
+
+- Preserve the canonical artifact tutorial; incorporate scoped authorization relationships, protected release manifest, exact-version inspection and negative validation guidance from overlapping drafts without adding a second tutorial.
+- Reconcile documentation publication state with merged PR #7; cloud implementation remains pending.
+
+## Six-domain engineering guidance — 2026-12-13 (PR #7, merged)
 
 - Extend seven existing tutorials across six domains; add original protected-release SVG, practical diagnostic examples and release acceptance criteria.
 - Record design review without claiming cloud execution.

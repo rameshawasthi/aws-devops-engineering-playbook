@@ -13,7 +13,7 @@ Project: Secure delivery pipeline.
 1. [CI/CD engineering](01-cicd-engineering.md)
 2. [Git and source control](02-source-control.md)
 3. [CodeBuild and logging](03-codebuild.md)
-4. [CodeArtifact and artifact types](04-artifact-management.md)
+4. [Artifact management and secure supply chain](04-artifact-management.md)
 5. [CodePipeline orchestration](05-codepipeline.md)
 6. [Code quality and CodeGuru](06-code-quality.md)
 7. [EC2 Image Builder](07-image-builder.md)
