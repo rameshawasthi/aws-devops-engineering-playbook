@@ -16,6 +16,8 @@ An independently authored engineering portfolio for designing, implementing, val
 
 - [Protected release supply chain](domains/01-sdlc-automation/04-artifact-management.md#protected-supply-chain-delivery-boundary-and-release-evidence) — design and validation guide.
 
+- [Progressive delivery and rollback engineering](domains/01-sdlc-automation/08-release-engineering-patterns.md#progressive-delivery-choosing-the-release-control-point) — strategy decisions, original architecture and offline release gate.
+
 ## Exam-aligned curriculum
 
 | Domain | Exam weight | Navigation |

@@ -1,6 +1,6 @@
 # Learning progress — public engineering evidence
 
-Updated: 2026-12-13 JST. Private course completion and question-practice statistics are maintained outside this repository. Original engineering notes are not proof of user practical mastery.
+Updated: 2026-12-14 JST. Private course completion and question-practice statistics are maintained outside this repository. Original engineering notes are not proof of user practical mastery.
 
 | Domain | Published foundation (PR #1) | Published applied notes (PR #2) | Implementation and validation |
 |---|---|---|---|
@@ -27,4 +27,8 @@ Track study, documentation, implementation, validation and publication independe
 
 ## December 13 design checkpoint
 
-See [engineering review](learning-journal/2026-12-13-engineering-review.md). Secure delivery and operational concepts reviewed; seven canonical notes extended across the six domains and published via merged PR #7. No new user-run cloud validation. Track artifact identity, negative tests, direct logs and cleanup independently. PR #5 published foundational build evidence at 55197c2. The canonical [artifact management tutorial](domains/01-sdlc-automation/04-artifact-management.md) is the single reference for secure delivery; proposed authorization matrix, protected manifest and negative access tests are pending consolidation review. Implementation and validation remain unchanged.
+See [engineering review](learning-journal/2026-12-13-engineering-review.md). Secure delivery and operational concepts reviewed; seven canonical notes extended across the six domains and published via merged PR #7. No new user-run cloud validation. Track artifact identity, negative tests, direct logs and cleanup independently. PR #5 published foundational build evidence at 55197c2. The canonical [artifact management tutorial](domains/01-sdlc-automation/04-artifact-management.md) is the single reference for secure delivery; authorization matrix, protected manifest and negative access test design published in PR #8; PR #6 closed as superseded. Implementation and validation remain unchanged.
+
+## December 14 design checkpoint
+
+See [engineering review](learning-journal/2026-12-14-engineering-review.md). Progressive delivery and configuration-release design reviewed, with original SVG and synthetic decision-gate exercise prepared for review. Six local assistant-run test methods passed; user-run AWS deployment validation remains pending. No private course scores or progression are published.

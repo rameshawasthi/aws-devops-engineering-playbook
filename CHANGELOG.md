@@ -1,6 +1,11 @@
 # Changelog
 
-## Unreleased — artifact security consolidation
+## Unreleased — 2026-12-14
+
+- Extend canonical release engineering with strategy selection, routing boundaries, feature release, compatible schema migration, original SVG and a locally tested offline decision exercise.
+- Update project acceptance, evidence, navigation and roadmap; no cloud deployment.
+
+## Artifact security consolidation — PR #8 (merged)
 
 - Preserve the canonical artifact tutorial; incorporate scoped authorization relationships, protected release manifest, exact-version inspection and negative validation guidance from overlapping drafts without adding a second tutorial.
 - Reconcile documentation publication state with merged PR #7; cloud implementation remains pending.
