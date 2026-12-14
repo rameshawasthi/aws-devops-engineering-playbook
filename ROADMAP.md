@@ -38,3 +38,7 @@ Git and GitHub Actions; Linux and networking; Python and Bash; Terraform and CDK
 ## Current sprint acceptance refinement — 2026-12-13
 
 Before release integration, verify trusted artifact identity, negative build outcome, private storage and scoped access. See [supply chain design](domains/01-sdlc-automation/04-artifact-management.md). Regional, container, multi-account and governance exercises remain separately planned; no new cloud execution.
+
+## Release validation refinement — 2026-12-14
+
+Use the [progressive delivery design](domains/01-sdlc-automation/08-release-engineering-patterns.md#progressive-delivery-choosing-the-release-control-point) to refine S01-07/08: artifact identity, candidate readiness, minimum telemetry volume, stop/hold decisions, compatible data changes and verified rollback. The offline exercise is not a deployed controller; keep the independent CodeBuild lab first.

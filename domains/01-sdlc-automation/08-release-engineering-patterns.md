@@ -151,3 +151,96 @@ PR checks should bind to the specific revision and run again on updates; an info
 Read-only inspection: `aws codepipeline list-action-executions --pipeline-name "$PIPELINE" --region "$REGION"` (set authorized values). If downstream action never starts, inspect earlier action state, runOrder, artifact names and approval. If AllowTraffic fails, inspect listener and target health, routing, agent/hook callback as appropriate; do not force traffic to unhealthy targets. Validate failure of either branch, stale approval, and a successful release. Cost: concurrent build minutes and duplicate fleet capacity. Cleanup only dedicated test revisions and environments. No cloud execution claimed.
 
 [Action declaration](https://docs.aws.amazon.com/codepipeline/latest/userguide/action-requirements.html) · [Pipeline execution behavior](https://docs.aws.amazon.com/codepipeline/latest/userguide/concepts-how-it-works.html).
+
+## Progressive delivery: choosing the release control point
+
+**Design checkpoint — 2026-12-14.** A fictional warehouse dispatch API must keep shipment lookups available while a new route-estimation feature is introduced. The requirements are bounded user impact, traceable artifact identity, measurable health, a retained recovery target and backwards-compatible data. The current repository's Lambda-compatible order-status prototype is still the first cloud target; the container design is a later experiment. See the [protected artifact record](04-artifact-management.md#protected-release-manifest).
+
+### Architecture decision: replacement and exposure are separate
+
+| Strategy | What changes | Risk/capacity trade-off | Recovery |
+|---|---|---|---|
+| All-at-once | Update all instances, or switch a version pointer in one step | Little overlap for in-place updates; broad initial exposure; alias switching does not inherently stop compute | Redeploy previous revision or switch pointer |
+| Rolling | Replace/update bounded batches of instances or tasks | Capacity may temporarily decrease, or require surge; versions must coexist | Stop further batches and restore known-good tasks/revision |
+| Blue/green | Prepare a parallel revision or environment, then switch traffic | Extra capacity and shared-state compatibility; test before cutover | Return traffic while previous environment remains available |
+| Canary | Expose candidate to a small share, observe, then promote | Limited initial exposure; representative telemetry needed | Stop promotion and restore traffic to stable target |
+| Linear | Increase candidate traffic in fixed increments | Multiple observation opportunities; longer overlap | Stop and restore known-good routing |
+| Feature flag | Change application behavior for a selected cohort | No second compute fleet necessarily; code and configuration must be compatible | Revert configuration; binary rollback is separate |
+
+These techniques compose: a blue/green topology can use a canary or linear traffic shift. Replacing tasks in batches is not the same as weighted DNS across separate environments. No strategy promises zero downtime.
+
+For a hypothetical six-worker fleet with one instance unavailable during update, five workers remain; at 45 requests/s of safe measured capacity per worker, the available capacity would be 225 requests/s. A peak requirement of 250 requests/s would not fit. Either add surge capacity, choose a different window or reduce batch size if possible. Treat capacity figures as assumptions until measured. Draining must respect long requests, connections, availability zones and application readiness.
+
+**AWS mapping:** EC2 CodeDeploy deployment configurations constrain healthy hosts; the predefined OneAtATime and HalfAtATime configurations are not simple guarantees of success on every host. ECS-native ROLLING, BLUE_GREEN, CANARY and LINEAR are available; their lifecycle hook contract differs from CodeDeploy. In CodeDeploy ECS, a Network Load Balancer supports only its predefined ECSAllAtOnce configuration; do not generalize that limitation to native ECS. Lambda CodeDeploy operates on alias traffic, not EC2 host batches. Elastic Beanstalk rolling with an additional batch preserves capacity differently from ordinary rolling, while immutable deployment launches replacement instances. Choose the correct controller before selecting the policy.
+
+### Container release and routing boundaries
+
+![Original progressive delivery architecture](../../architecture/diagrams/progressive-delivery-control-plane.svg)
+
+In the future ECS/CodeDeploy variant, use an HTTPS production listener and a separate restricted HTTPS test listener (for example 8443), with two target groups serving old and candidate tasks. The listener port is independent of the application container port (for example 9000). For Fargate with awsvpc networking use IP target groups, permit task ingress only from the ALB security group and limit test-listener ingress to approved tester sources. Provide the appropriate certificates, task execution role, task role, controller service role and registry access. When using a public ALB, do not call the test listener private merely because it has a different port. Configure network restrictions and authenticated test requests. Existing section 3 describes the CodeDeploy hook callback; do not duplicate it in another controller.
+
+The controller owns the production routing change. Do not independently edit listener weights while it is deploying. With a manually managed ALB example, a forward action can assign stable/candidate weights, such as 95/5 initially, then 70/30 and finally 0/100 after gates pass. These are illustrative weights, not a predefined CodeDeploy schedule. Weighted ALB rules do not automatically transfer the failed target group's share to another healthy group; configure deployment alarms/rollback and verify actual routing. Stickiness and traffic size influence observed proportions.
+
+A separate multi-environment alternative uses Route 53 weighted alias records for the same DNS name, unique set identifiers and stable/candidate weights. Weights are relative DNS response probabilities, not guaranteed HTTP request counts. Cached answers can continue routing to the former environment; if health evaluation is configured, zero-weight records can be considered when all positive-weight records are unhealthy. Never use a zero weight as a security boundary. Geographic DNS can choose a regional pilot endpoint, but resolver location and client subnet information make location approximate. Provide a default record and do not equate geographic routing with authenticated user authorization.
+
+| Decision | Prefer |
+|---|---|
+| Same application, controlled request-level shift | ALB rule or supported deployment controller |
+| Independent regional/environment endpoints | Route 53 routing, with caching and health considerations |
+| Selected employees or tenants receive a feature | Application authorization plus context-aware feature flag |
+
+### Feature release and data compatibility
+
+Use an AppConfig configuration profile with feature variants and an application-provided, trusted cohort identifier. A stable default keeps the existing behavior for unmatched users. Retrieve and cache configuration using the supported agent/client approach; configure validation, rollout, monitoring and rollback. Use server-side authenticated attributes for cohort selection; never trust a user-supplied header as an authorization rule. Feature flags control behavior, not resource permissions. A flag change needs its own review, owner, expiry plan and observed propagation time; it is not necessarily instantaneous.
+
+For the warehouse API, introduce an optional route_estimate field without dropping the existing dispatch_window field. Deploy code that can read both, backfill data with an idempotent and resumable migration, validate old/new reads and writes, then remove obsolete structures only after rollback is no longer needed and approval is recorded. Test mixed-version data behavior, not only endpoint health. Switching a listener or alias does not undo database writes. Take appropriate backups, and plan data reconciliation or fail-forward when changes cannot be reversed safely.
+
+### Release evidence and local decision exercise
+
+Use per-revision metrics, an explicit evaluation window, minimum sample size, smoke tests and trusted artifact identity. Compare candidate to stable using error rate, latency percentiles and business correctness. Define thresholds from service objectives; never treat example values as production SLOs. In native ECS, the post-shift bake period retains both revisions after full traffic promotion, while the canary observation interval precedes full promotion. Check the terminology for the chosen controller.
+
+The [offline gate example](../../projects/01-cicd-delivery-platform/examples/release_gate.py) is an original dependency-free Python exercise. Its synthetic policy holds for fewer than 200 requests, invalid/missing telemetry, and stops on a failed smoke test, unverified artifact, error rate above 2% or p95 above 350 ms. A pass only makes a candidate eligible for human approval. Run from the repository root:
+
+```bash
+python3 projects/01-cicd-delivery-platform/examples/release_gate.py -v
+```
+
+Six assistant-run local tests passed for the prepared example: healthy candidate, error regression, latency regression, small sample, invalid metrics and failed preconditions. This does not validate CloudWatch alarms, AWS deployment, actual request distribution, or user execution. It is a single-window demonstration; a real controller must handle multiple windows, stale metrics, concurrent deployments, baseline comparison, alert state, identity and idempotency. HOLD must block promotion and lead to a defined timeout/abort decision.
+
+Read-only diagnostics after authorized provisioning (set all variables to approved resources and confirm the AWS account first):
+
+```bash
+aws sts get-caller-identity --region "$REGION"
+aws ecs describe-services --cluster "$CLUSTER" --services "$SERVICE" --region "$REGION"
+aws elbv2 describe-listeners --load-balancer-arn "$ALB_ARN" --region "$REGION"
+aws elbv2 describe-target-health --target-group-arn "$CANDIDATE_TG" --region "$REGION"
+aws cloudwatch describe-alarms --alarm-names "$RELEASE_ALARM" --region "$REGION"
+aws route53 list-resource-record-sets --hosted-zone-id "$HOSTED_ZONE"
+```
+
+Do not publish raw output or identifiers. These commands were not executed against AWS.
+
+| Symptom | Inspect | Recovery or acceptance |
+|---|---|---|
+| Batch drains too much capacity | Healthy targets per AZ, backlog, surge settings, deregistration delay | Halt and restore serving capacity |
+| Candidate never becomes ready | Image digest, task events, health path/port, IAM and security groups | Fix and re-run isolated test |
+| Test listener inaccessible | Listener protocol/certificate, security group, authorized path | Test only through the approved route |
+| Candidate unexpectedly receives traffic | DNS cache, stickiness, rule weights, controller ownership | Observe revision distribution; invoke authorized stop/rollback |
+| Alarm missing or insufficient data | Metric dimensions, sample volume, missing-data policy, controller alarm linkage | Hold; verify alarm and recovery with a synthetic fault |
+| Application rollback fails | Previous revision retention, data schema, credentials and configuration | Recover known-good compatible state; investigate data separately |
+| Pilot flag stale | Agent cache, profile/version, trusted context, default variant | Revert configuration and verify propagation |
+
+**Acceptance and cleanup:** first reproduce the existing CodeBuild and artifact checks. Next stage the existing Lambda sample and verify positive and negative alias releases, including a low-traffic hold decision, alarm breach and observed return to the known-good version. Later, with explicit cost approval, create disposable ECS/ALB fixtures, validate candidate-only test access, record actual traffic and rollback, and remove test listeners, tasks, load balancer and other dedicated resources. Retain only sanitized evidence and approved artifacts; preserve required data and keys. Cost drivers include overlapping compute, ALB capacity and hours, registry storage/scans, DNS queries, alarms, logs and AppConfig retrieval/deployments. No cloud deployment or measured recovery target claimed.
+
+### Additional official references
+- [CodeDeploy deployment configurations](https://docs.aws.amazon.com/codedeploy/latest/userguide/deployment-configurations.html)
+- [ECS deployment controllers and strategies](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs_service-options.html)
+- [ECS canary and bake time](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/canary-deployment.html)
+- [CodeDeploy ECS listeners](https://docs.aws.amazon.com/codedeploy/latest/userguide/deployment-groups-create-load-balancer-for-ecs.html)
+- [ALB rule actions and weighted target groups](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/rule-action-types.html)
+- [Route 53 weighted routing](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-weighted.html)
+- [Route 53 geographic alias records](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resource-record-sets-values-geo-alias.html)
+- [AppConfig feature variants](https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-creating-multi-variant-feature-flags.html)
+- [AppConfig monitoring and rollback](https://docs.aws.amazon.com/appconfig/latest/userguide/monitoring-deployments.html)
+- [Elastic Beanstalk policies](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.rolling-version-deploy.html)
+- [AWS DevOps guidance: compatible data changes](https://docs.aws.amazon.com/wellarchitected/latest/devops-guidance/dl.ads.5-ensure-backwards-compatibility-for-data-store-and-schema-changes.html)

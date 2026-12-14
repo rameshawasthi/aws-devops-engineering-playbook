@@ -23,4 +23,4 @@ Project: Secure delivery pipeline.
 
 ## Applied engineering notes
 
-- [release engineering patterns](08-release-engineering-patterns.md) — design patterns, examples, validation plan and official references.
+- [Release engineering patterns](08-release-engineering-patterns.md) — deployment hooks, traffic routing, feature release, rollback and practical validation.

@@ -1,6 +1,6 @@
 # Project status
 
-Updated: 2026-12-13 JST. Active sprint: 01 — SDLC Automation and CI/CD Engineering.
+Updated: 2026-12-14 JST. Active sprint: 01 — SDLC Automation and CI/CD Engineering.
 
 | Workstream | Status | Evidence / next step |
 |---|---|---|
@@ -9,7 +9,8 @@ Updated: 2026-12-13 JST. Active sprint: 01 — SDLC Automation and CI/CD Enginee
 | Six applied domain notes | Published | PR #2 merged at e54ab10 |
 | Original SVG and visual standard | Published | PR #3 merged at 2de9325 |
 | Capability curriculum | Published (PR #4) | [Engineering curriculum](ENGINEERING-CURRICULUM.md) |
-| Secure supply chain extension | Published design (PR #7); consolidation pending review | [Artifact design](domains/01-sdlc-automation/04-artifact-management.md) |
+| Secure supply chain extension | Published design (PR #7 and #8) | [Artifact design](domains/01-sdlc-automation/04-artifact-management.md) |
+| Progressive delivery extension | Prepared for review | [Release engineering](domains/01-sdlc-automation/08-release-engineering-patterns.md); local synthetic tests passed, AWS pending |
 | Local application | Starter implemented | [Prior local validation](projects/01-cicd-delivery-platform/validation.md); user-run evidence pending |
 | Foundational CodeBuild execution | Successful build evidenced | [Sanitized evidence](learning-journal/2026-12-11-build-validation.md) |
 | Repository-specific CodeBuild + CloudWatch | Not executed | [First cloud lab](domains/01-sdlc-automation/labs/01-codebuild-cloudwatch.md), owner approval required |
