@@ -51,7 +51,17 @@ Select CodePipeline when AWS integration and reduced controller operations domin
 
 ### Native actions versus custom workers
 
-A stage groups actions. Actions invoke providers for source, build, test, deployment, approval or other supported categories. CodePipeline itself is not the compiler or test runtime. Prefer a supported action or CodeBuild script before creating a custom action type. When an external system cannot be integrated that way, a custom job worker can poll for jobs, acknowledge a job, process the input artifacts, publish the required output artifacts and report success or failure to the pipeline. Design idempotency around a job/execution identifier, bounded retries, timeout, restricted permissions and auditable status. Do not report success until the external operation actually succeeds. Separate worker privileges from pipeline and deployment privileges.
+A stage groups actions. Supported action categories include Source, Build, Test, Deploy, Approval and Invoke. CodePipeline itself is not the compiler or test runtime. Actions in one stage with the same `runOrder` are eligible to run in parallel; a higher `runOrder` waits for the earlier action group. Independent checks can use separate CodeBuild projects before one packaging action. Provider capacity and artifact dependencies still matter; this is not the same as concurrent pipeline executions.
+
+| Example action | Provider | Run order within its stage |
+|---|---|---:|
+| Unit tests | CodeBuild | 1 |
+| Syntax validation | CodeBuild | 1 |
+| Package verified revision | CodeBuild | 2 |
+
+For this example all three actions consume the same source artifact. The package action runs only once both mandatory checks succeed; the output is the release artifact. Configure separate projects/buildspec overrides only if needed; this playbook's existing buildspec combines tests and packaging for its first lab.
+
+Prefer a supported action or CodeBuild script before registering a custom action type. An external worker uses `PollForJobs` and `AcknowledgeJob`, then processes the artifacts after the job is successfully claimed. If another worker claimed it, do not execute it again. Publish any required output and call `PutJobSuccessResult` without a continuation token only when finished; on failure call `PutJobFailureResult`. A success callback with a continuation token checkpoints ongoing work rather than completing the action. Apply idempotency to the external operation, bounded retries, timeout, restricted permissions and audit correlation. Some job APIs require wildcard resource scope; isolate the worker role and limit its actions and other resources according to the [permissions reference](https://docs.aws.amazon.com/codepipeline/latest/userguide/permissions-reference.html). Never log temporary artifact credentials. Separate worker permissions from the pipeline and deployment identities.
 
 ```mermaid
 flowchart TD
@@ -74,27 +84,9 @@ python3 scripts/package.py
 python3 scripts/verify_artifact.py
 ```
 
-For the AWS path, follow [LAB-S01-01](labs/01-codebuild-cloudwatch.md) first. Then integrate the repository's existing buildspec with a dedicated source/build pipeline and a scoped role. For the Jenkins path, use this illustrative declarative Jenkinsfile on a dedicated non-production agent labeled python-lab, with Python 3.10+ installed and Pipeline plugins configured. It runs validation only; no AWS credentials or deployments are required.
+For the AWS path, follow [LAB-S01-01](labs/01-codebuild-cloudwatch.md) first. Then configure a separate CodeBuild project with source and artifacts set to `CODEPIPELINE` and use the [existing buildspec](../../buildspec.yml). The pipeline source action must deliver the reviewed revision; the buildspec runs tests before packaging and emits `dist/service.zip` and its checksum (artifact paths relative to the build workspace). Record the source revision from the pipeline execution and compare the emitted SHA-256. Protect artifact storage and separate pipeline and build roles.
 
-```groovy
-pipeline {
-    agent { label 'python-lab' }
-    options { timeout(time: 15, unit: 'MINUTES') }
-    stages {
-        stage('Test') {
-            steps { sh 'python3 -m unittest discover -s tests -v' }
-        }
-        stage('Package') {
-            steps {
-                sh 'python3 scripts/package.py'
-                sh 'python3 scripts/verify_artifact.py'
-            }
-        }
-    }
-}
-```
-
-Configure a Pipeline from SCM with an isolated agent and reviewed source. The example is not installed in the repository and has not been run in Jenkins. Capture the same commit ID, command exit status and artifact checksum in both platforms; a deliberate failing test in a disposable branch must prevent packaging. Do not treat a successful local command as a cloud or Jenkins validation. For production, persist output to a protected artifact store and use an independent release identity and approval; follow [artifact management](04-artifact-management.md).
+For Jenkins, use the distributed example below instead of maintaining a second copy of the application or a competing sequential Jenkinsfile. A pipeline failure must block downstream release; do not confuse local success with deployed validation.
 
 ### Enterprise applications
 
@@ -108,7 +100,8 @@ Configure a Pipeline from SCM with an isolated agent and reviewed source. The ex
 | Source action not triggered | Connection status, repository/branch filter, webhook or event delivery |
 | CodePipeline access denied | Action role trust, IAM scope, S3 bucket and KMS key policies |
 | Custom action stays in progress | Worker reachability, polling/acknowledgment, timeout, result API, correlation ID |
-| Jenkins job queued | Agent online status, matching label, executors and capacity |
+| Jenkins job queued or parallel branches run serially | Agent online status, matching labels, eligible executors and provisioning delay |
+| Checkout verification fails | Expected SHA, SCM revision, branch movement and job configuration |
 | Jenkins plugin fails after upgrade | Compatibility, security advisories, controlled upgrade and tested recovery |
 | Different artifact hashes | Compare exact revision, runtime, dependencies and packaging determinism |
 | Private target unreachable | DNS, routing, firewall, TLS trust and service authorization from the actual runner |
@@ -133,47 +126,47 @@ flowchart TD
   J -- No --> F[Stop and retain evidence]
 ```
 
-Independent checks can execute concurrently when compatible executors are available. For example, hypothetical checks lasting six and four minutes take ten minutes sequentially, or approximately six minutes in parallel, excluding scheduling, checkout and startup overhead. Do not parallelize a deployment with its prerequisite checks. The following alternative to the earlier sequential example demonstrates fan-out/fan-in without deploying resources.
+Independent checks can execute concurrently when compatible executors are available. For instance, hypothetical checks lasting five, ten and eight minutes take 23 minutes sequentially or ten minutes ideally in parallel (about 56.5% shorter). Startup, checkout and queue time reduce the benefit; these durations are not benchmark results. Do not parallelize deployment with required checks.
 
-```groovy
-pipeline {
-    agent none
-    options { timeout(time: 15, unit: 'MINUTES') }
-    stages {
-        stage('Independent checks') {
-            parallel {
-                stage('Unit tests') {
-                    agent { label 'python-lab' }
-                    steps { sh 'python3 -m unittest discover -s tests -v' }
-                }
-                stage('Syntax validation') {
-                    agent { label 'python-lab' }
-                    steps { sh 'python3 -m compileall -q app scripts tests' }
-                }
-            }
-        }
-        stage('Package') {
-            agent { label 'python-lab' }
-            steps {
-                sh 'python3 scripts/package.py'
-                sh 'python3 scripts/verify_artifact.py'
-            }
-        }
-    }
-}
-```
+| Term | Meaning |
+|---|---|
+| Node / agent | Execution environment / process that runs work on it |
+| Executor | Concurrent work slot on a node |
+| Label | Capability selector for eligible agents |
+| Workspace | Job-local directory for checkout and outputs |
+| Jenkinsfile | Version-controlled pipeline definition |
+| Plugin / shared library | Integration extension / reusable pipeline logic |
 
-Use a Pipeline from SCM pinned to the same reviewed revision with default checkout enabled, two available Linux agents labeled python-lab and Python 3.10+. Capture checked-out commit IDs and timestamps for each branch. Verify overlap, then introduce a failing check in a disposable branch and confirm Package is skipped. If the branches appear sequential, inspect matching labels, busy executors, provisioning time and queue state. In a hybrid monitoring scenario, independent dashboard JSON and template syntax checks can run on separate isolated agents before a shared integration test and approval. This example is illustrative, not a Jenkins-validated run. Do not provision EC2 agents without cost and security approval.
+#### Optional Jenkins sandbox exercise
 
-References: [Jenkins agents](https://www.jenkins.io/doc/book/using/using-agents/), [Declarative Pipeline syntax](https://www.jenkins.io/doc/book/pipeline/syntax/), [Controller isolation](https://www.jenkins.io/doc/book/security/controller-isolation/), [EC2 agent plugin](https://plugins.jenkins.io/ec2/).
+Use the [version-controlled example Jenkinsfile](../../projects/01-cicd-delivery-platform/examples/Jenkinsfile), which is deliberately outside the repository root and never deploys. It runs independent unit and syntax checks, then packages once and archives both the ZIP and checksum. It fails closed if a checkout is not the expected full Git commit. It is reviewed against Declarative Pipeline syntax, not executed on a Jenkins controller.
+
+1. With owner approval, configure a dedicated **trusted** Pipeline from SCM job using the example's exact path `projects/01-cicd-delivery-platform/examples/Jenkinsfile`. Pin/review the SCM configuration and Jenkinsfile revision before running. Disallow untrusted PR code on privileged agents; this job is not a security boundary against a malicious Jenkinsfile.
+2. Prepare at least two isolated Linux agents with the label `python-lab`, each with Git, Python 3.10+ and an available executor. Use dedicated disposable workspaces; the example deletes its current workspace before each checkout. Configure maintained Pipeline, Git and credentials plugins as needed. Keep built-in controller executors at zero. No AWS credentials are needed for these checks.
+3. Supply the full reviewed 40-character lowercase Git SHA as `EXPECTED_COMMIT` (on first setup, Jenkins may need to load the parameter definition before a parameterized run). Each agent checks out SCM and verifies its revision before executing repository commands. A changed/mismatched revision must fail rather than package a different commit.
+4. Inspect stage start/end times and commit IDs. The two branches should overlap if two eligible executors are free. The Package stage is eligible only after both succeed. Confirm the archived ZIP and checksum exist; verify the checksum after retrieval.
+5. In a dedicated disposable revision, introduce a harmless failing assertion, set the matching expected SHA, and verify Package is skipped and no new artifacts are archived. Separately supply a different or empty SHA to verify checkout rejection. These tests remain unexecuted in Jenkins.
+6. Restrict artifact access and build retention. Jenkins build archives are useful lab evidence, not an immutable trusted production artifact repository or proof of authenticity. For deployment, publish to approved protected storage and bind approval to the exact version and trusted hash as described in [artifact management](04-artifact-management.md). Remove only dedicated lab jobs/agents and associated resources after approval.
+
+For the fictional monitoring project, parallelize permitted Grafana JSON and Zabbix template checks before a non-production integration test. Compare VM inventory and metric semantics with authorized sources; valid JSON alone is not evidence of accurate monitoring. Record previous validated configuration, approval and restore evidence. Do not deploy or provision EC2 agents until security and cost are approved.
+
+**Original interview scenario:** an AWS-first team must validate a configuration against a private system before promotion. Which control plane would you choose? Start with CodePipeline and VPC-enabled CodeBuild if connectivity and the required tooling fit; use Jenkins where existing plugin/runtime requirements justify its operational burden, or a custom action when a supported provider cannot meet the requirement. Explain execution isolation, revision verification, failure gating, release approval, auditability and cost—not only tool names.
 
 ### Official references
 
 - [CodePipeline action types](https://docs.aws.amazon.com/codepipeline/latest/userguide/actions.html)
+- [Action run order](https://docs.aws.amazon.com/codepipeline/latest/userguide/action-requirements.html)
+- [CodeBuild action reference](https://docs.aws.amazon.com/codepipeline/latest/userguide/action-reference-CodeBuild.html)
+- [CodeBuild VPC connectivity](https://docs.aws.amazon.com/codebuild/latest/userguide/vpc-support.html)
 - [CodePipeline custom actions](https://docs.aws.amazon.com/codepipeline/latest/userguide/actions-create-custom-action.html)
 - [CodePipeline IAM](https://docs.aws.amazon.com/codepipeline/latest/userguide/security_iam_service-with-iam.html)
 - [CodePipeline pricing](https://aws.amazon.com/codepipeline/pricing/)
 - [Jenkins Pipeline](https://www.jenkins.io/doc/book/pipeline/)
 - [Jenkins agents](https://www.jenkins.io/doc/book/using/using-agents/)
+- [Declarative Pipeline syntax](https://www.jenkins.io/doc/book/pipeline/syntax/)
+- [Controller isolation](https://www.jenkins.io/doc/book/security/controller-isolation/)
+- [Workspace cleanup](https://www.jenkins.io/doc/pipeline/steps/workflow-basic-steps/)
+- [Archive artifacts](https://www.jenkins.io/doc/pipeline/steps/core/)
+- [EC2 agent plugin](https://plugins.jenkins.io/ec2/)
 - [Jenkins security](https://www.jenkins.io/doc/book/security/)
 - [Jenkins architecture and scaling](https://www.jenkins.io/doc/book/architecting-for-scale/)
