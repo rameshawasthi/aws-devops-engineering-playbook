@@ -1,0 +1,58 @@
+// Optional sandbox example. Configure a trusted Pipeline from SCM job to use
+// this script path explicitly; it is not a default repository build trigger.
+def checkoutReviewedRevision() {
+    deleteDir()
+    checkout scm
+    sh '''
+        set -eu
+        printf '%s\n' "$EXPECTED_COMMIT" | grep -Eq '^[0-9a-f]{40}$'
+        actual=$(git rev-parse HEAD)
+        test "$actual" = "$EXPECTED_COMMIT"
+        printf 'Validated checkout: %s\n' "$actual"
+    '''
+}
+
+pipeline {
+    agent none
+    parameters {
+        string(name: 'EXPECTED_COMMIT', defaultValue: '',
+               description: 'Full reviewed Git commit SHA (40 lowercase hex characters)')
+    }
+    options {
+        skipDefaultCheckout()
+        timeout(time: 15, unit: 'MINUTES')
+    }
+    stages {
+        stage('Independent checks') {
+            parallel {
+                stage('Unit tests') {
+                    agent { label 'python-lab' }
+                    steps {
+                        script { checkoutReviewedRevision() }
+                        sh 'python3 -m unittest discover -s tests -v'
+                    }
+                }
+                stage('Syntax validation') {
+                    agent { label 'python-lab' }
+                    steps {
+                        script { checkoutReviewedRevision() }
+                        sh 'python3 -m compileall -q app scripts tests'
+                    }
+                }
+            }
+        }
+        stage('Package') {
+            agent { label 'python-lab' }
+            steps {
+                script { checkoutReviewedRevision() }
+                sh '''
+                    set -eu
+                    python3 scripts/package.py
+                    python3 scripts/verify_artifact.py
+                '''
+                archiveArtifacts artifacts: 'dist/service.zip,dist/service.zip.sha256',
+                                 allowEmptyArchive: false, onlyIfSuccessful: true
+            }
+        }
+    }
+}

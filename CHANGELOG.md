@@ -1,6 +1,12 @@
 # Changelog
 
-## Unreleased — 2026-12-14
+## Unreleased — 2026-12-18
+
+- Extend CodePipeline with orchestration trade-offs, action run order, external job workers and distributed Jenkins execution; add an original control-plane comparison SVG.
+- Add one optional sandbox Jenkinsfile with exact-revision checks, parallel quality gates and artifact archival. Reuse the existing app and buildspec; record local checks separately from pending Jenkins/AWS execution.
+- Reconcile project and publication status with merged PR #9 and update navigation.
+
+## Progressive delivery — 2026-12-14 (PR #9, merged)
 
 - Extend canonical release engineering with strategy selection, routing boundaries, feature release, compatible schema migration, original SVG and a locally tested offline decision exercise.
 - Update project acceptance, evidence, navigation and roadmap; no cloud deployment.

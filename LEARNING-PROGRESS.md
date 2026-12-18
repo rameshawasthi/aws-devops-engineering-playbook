@@ -1,6 +1,6 @@
 # Learning progress — public engineering evidence
 
-Updated: 2026-12-14 JST. Private course completion and question-practice statistics are maintained outside this repository. Original engineering notes are not proof of user practical mastery.
+Updated: 2026-12-18 JST. Private course completion and question-practice statistics are maintained outside this repository. Original engineering notes are not proof of user practical mastery.
 
 | Domain | Published foundation (PR #1) | Published applied notes (PR #2) | Implementation and validation |
 |---|---|---|---|
@@ -31,4 +31,8 @@ See [engineering review](learning-journal/2026-12-13-engineering-review.md). Sec
 
 ## December 14 design checkpoint
 
-See [engineering review](learning-journal/2026-12-14-engineering-review.md). Progressive delivery and configuration-release design reviewed, with original SVG and synthetic decision-gate exercise prepared for review. Six local assistant-run test methods passed; user-run AWS deployment validation remains pending. No private course scores or progression are published.
+See [engineering review](learning-journal/2026-12-14-engineering-review.md). Progressive delivery and configuration-release design reviewed, with original SVG and synthetic decision-gate exercise published through owner-approved PR #9 (main merge commit bb86cf5). Six local assistant-run test methods passed; user-run AWS deployment validation remains pending. No private course scores or progression are published.
+
+## December 18 design checkpoint
+
+The [CI/CD control plane selection extension](domains/01-sdlc-automation/05-codepipeline.md#selecting-the-cicd-control-plane) adds an original comparison of managed orchestration and self-managed execution, custom-worker design, an illustrative Jenkinsfile and a hybrid monitoring configuration delivery scenario. See the [engineering review](learning-journal/2026-12-18-engineering-review.md). The optional Jenkinsfile includes revision checks, parallel gates and artifact archival. Assistant local Python checks and SVG rendering passed; Jenkins and AWS execution remain pending. This checkpoint does not record private study progress or claim practical mastery.

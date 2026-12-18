@@ -1,6 +1,6 @@
 # Project status
 
-Updated: 2026-12-14 JST. Active sprint: 01 — SDLC Automation and CI/CD Engineering.
+Updated: 2026-12-18 JST. Active sprint: 01 — SDLC Automation and CI/CD Engineering.
 
 | Workstream | Status | Evidence / next step |
 |---|---|---|
@@ -10,7 +10,8 @@ Updated: 2026-12-14 JST. Active sprint: 01 — SDLC Automation and CI/CD Enginee
 | Original SVG and visual standard | Published | PR #3 merged at 2de9325 |
 | Capability curriculum | Published (PR #4) | [Engineering curriculum](ENGINEERING-CURRICULUM.md) |
 | Secure supply chain extension | Published design (PR #7 and #8) | [Artifact design](domains/01-sdlc-automation/04-artifact-management.md) |
-| Progressive delivery extension | Prepared for review | [Release engineering](domains/01-sdlc-automation/08-release-engineering-patterns.md); local synthetic tests passed, AWS pending |
+| Progressive delivery extension | Published (PR #9) | [Release engineering](domains/01-sdlc-automation/08-release-engineering-patterns.md); local synthetic tests passed, AWS pending |
+| CI/CD control plane selection | Proposed design; local checks recorded | [CodePipeline/Jenkins comparison](domains/01-sdlc-automation/05-codepipeline.md#selecting-the-cicd-control-plane); Jenkins runtime pending |
 | Local application | Starter implemented | [Prior local validation](projects/01-cicd-delivery-platform/validation.md); user-run evidence pending |
 | Foundational CodeBuild execution | Successful build evidenced | [Sanitized evidence](learning-journal/2026-12-11-build-validation.md) |
 | Repository-specific CodeBuild + CloudWatch | Not executed | [First cloud lab](domains/01-sdlc-automation/labs/01-codebuild-cloudwatch.md), owner approval required |
@@ -23,6 +24,6 @@ Updated: 2026-12-14 JST. Active sprint: 01 — SDLC Automation and CI/CD Enginee
 - Preserve the seven published foundation tutorials; new notes extend them rather than replace them.
 - The initial deployment target remains a Python Lambda-compatible sample. ECS, EC2 and regional release variants are future exercises.
 - Tokyo is the proposed sandbox region; confirm account, quotas, pricing and permissions before provisioning.
-- New diagrams and code fragments are illustrative; no AWS deployment, IAM policy validation, Mermaid rendering or cloud smoke-test results are asserted by this review.
+- New diagrams and examples are illustrative. The control-plane SVG was rendered and inspected; no AWS or Jenkins installation, IAM policy validation, Mermaid rendering or cloud smoke-test result is asserted.
 - Explicit approval required for merges, resource provisioning, destructive actions and account-level configuration.
 - Keep third-party study resources and private learning history out of the public repository. No license, branch protection or Actions settings changed.
