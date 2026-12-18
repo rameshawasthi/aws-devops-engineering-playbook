@@ -117,6 +117,56 @@ Acceptance: passing and failing runs on the same reviewed workload; no packaging
 
 Use short-lived credentials, least privilege, isolated agents, reviewed plugin allowlists, secure secret storage, controller backup and restore testing, and bounded log retention. Review pipeline, build, storage, encryption and private-network charges before provisioning. For Jenkins, include patching, backups, compute and operational labor. Clean up only dedicated lab resources after approval.
 
+
+### Distributed Jenkins execution on EC2
+
+A self-managed Jenkins installation can place the controller on an EC2 instance and distribute execution to static or dynamically provisioned agents. The controller owns scheduling, configuration and queue state; an agent supplies executors (concurrent execution slots). Labels match workloads to compatible agents. Prefer zero executors on the controller's built-in node and begin with one executor per isolated agent. An EC2 agent plugin can provision capacity on demand; it is optional and requires scoped provisioning permissions, a compatible image and connectivity. Protect controller storage and backups, restrict inbound connectivity and agent privileges, and monitor queue duration, agent availability and resource saturation. Additional agents improve execution capacity, not controller availability.
+
+```mermaid
+flowchart TD
+  G[Reviewed Git revision] --> C[EC2 Jenkins controller - queue and scheduling]
+  C --> U[Agent A - unit tests]
+  C --> V[Agent B - independent syntax checks]
+  U --> J{Both checks pass?}
+  V --> J
+  J -- Yes --> P[Agent - package verified revision]
+  J -- No --> F[Stop and retain evidence]
+```
+
+Independent checks can execute concurrently when compatible executors are available. For example, hypothetical checks lasting six and four minutes take ten minutes sequentially, or approximately six minutes in parallel, excluding scheduling, checkout and startup overhead. Do not parallelize a deployment with its prerequisite checks. The following alternative to the earlier sequential example demonstrates fan-out/fan-in without deploying resources.
+
+```groovy
+pipeline {
+    agent none
+    options { timeout(time: 15, unit: 'MINUTES') }
+    stages {
+        stage('Independent checks') {
+            parallel {
+                stage('Unit tests') {
+                    agent { label 'python-lab' }
+                    steps { sh 'python3 -m unittest discover -s tests -v' }
+                }
+                stage('Syntax validation') {
+                    agent { label 'python-lab' }
+                    steps { sh 'python3 -m compileall -q app scripts tests' }
+                }
+            }
+        }
+        stage('Package') {
+            agent { label 'python-lab' }
+            steps {
+                sh 'python3 scripts/package.py'
+                sh 'python3 scripts/verify_artifact.py'
+            }
+        }
+    }
+}
+```
+
+Use a Pipeline from SCM pinned to the same reviewed revision with default checkout enabled, two available Linux agents labeled python-lab and Python 3.10+. Capture checked-out commit IDs and timestamps for each branch. Verify overlap, then introduce a failing check in a disposable branch and confirm Package is skipped. If the branches appear sequential, inspect matching labels, busy executors, provisioning time and queue state. In a hybrid monitoring scenario, independent dashboard JSON and template syntax checks can run on separate isolated agents before a shared integration test and approval. This example is illustrative, not a Jenkins-validated run. Do not provision EC2 agents without cost and security approval.
+
+References: [Jenkins agents](https://www.jenkins.io/doc/book/using/using-agents/), [Declarative Pipeline syntax](https://www.jenkins.io/doc/book/pipeline/syntax/), [Controller isolation](https://www.jenkins.io/doc/book/security/controller-isolation/), [EC2 agent plugin](https://plugins.jenkins.io/ec2/).
+
 ### Official references
 
 - [CodePipeline action types](https://docs.aws.amazon.com/codepipeline/latest/userguide/actions.html)
