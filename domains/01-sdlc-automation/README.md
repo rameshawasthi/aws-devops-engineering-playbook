@@ -14,7 +14,7 @@ Project: Secure delivery pipeline.
 2. [Git and source control](02-source-control.md)
 3. [CodeBuild and logging](03-codebuild.md)
 4. [Artifact management and secure supply chain](04-artifact-management.md)
-5. [CodePipeline orchestration](05-codepipeline.md)
+5. [CodePipeline orchestration](05-codepipeline.md) — [tool selection and distributed Jenkins](05-codepipeline.md#selecting-the-cicd-control-plane)
 6. [Code quality and CodeGuru](06-code-quality.md)
 7. [EC2 Image Builder](07-image-builder.md)
 8. [CodeBuild + CloudWatch lab](labs/01-codebuild-cloudwatch.md)

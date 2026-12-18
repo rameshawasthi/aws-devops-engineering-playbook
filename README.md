@@ -18,6 +18,8 @@ An independently authored engineering portfolio for designing, implementing, val
 
 - [Progressive delivery and rollback engineering](domains/01-sdlc-automation/08-release-engineering-patterns.md#progressive-delivery-choosing-the-release-control-point) — strategy decisions, original architecture and offline release gate.
 
+- [CI/CD control plane selection: CodePipeline and Jenkins](domains/01-sdlc-automation/05-codepipeline.md#selecting-the-cicd-control-plane) — custom actions, parallel quality gates and hybrid monitoring delivery; optional reviewed Jenkins example.
+
 ## Exam-aligned curriculum
 
 | Domain | Exam weight | Navigation |

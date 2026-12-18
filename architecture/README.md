@@ -11,7 +11,6 @@ Status: index prepared; additional content planned.
 
 - [Progressive delivery control plane](diagrams/progressive-delivery-control-plane.svg) — original SVG of a proposed controlled ECS release.
 
-
 - [CI/CD control plane selection](diagrams/cicd-control-plane-selection.svg) — original editable SVG comparing managed orchestration and isolated self-managed execution; proposed design.
 
 ## Visual authoring standard

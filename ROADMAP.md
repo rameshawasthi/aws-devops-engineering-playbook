@@ -42,3 +42,7 @@ Before release integration, verify trusted artifact identity, negative build out
 ## Release validation refinement — 2026-12-14
 
 Use the [progressive delivery design](domains/01-sdlc-automation/08-release-engineering-patterns.md#progressive-delivery-choosing-the-release-control-point) to refine S01-07/08: artifact identity, candidate readiness, minimum telemetry volume, stop/hold decisions, compatible data changes and verified rollback. The offline exercise is not a deployed controller; keep the independent CodeBuild lab first.
+
+## Orchestration selection refinement — 2026-12-18
+
+For S01-06, keep AWS-native source/build integration as the primary implementation path. [Compare orchestration alternatives](domains/01-sdlc-automation/05-codepipeline.md#selecting-the-cicd-control-plane); the optional Jenkins sandbox comparison is supplementary. Acceptance: same reviewed commit across agents, parallel independent checks, fail-closed packaging, archived checksum and no deployment. Jenkins/AWS execution awaits authorization; do not delay the first CodeBuild lab to provision a controller.
