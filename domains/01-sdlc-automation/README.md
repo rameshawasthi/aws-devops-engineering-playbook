@@ -24,3 +24,8 @@ Project: Secure delivery pipeline.
 ## Applied engineering notes
 
 - [Release engineering patterns](08-release-engineering-patterns.md) — deployment hooks, traffic routing, feature release, rollback and practical validation.
+
+## Enterprise application scenarios
+
+- [E01 — Secure release evidence factory](../../projects/enterprise-reference-architectures/01-release-evidence-factory.md)
+- [E02 — Regional progressive release](../../projects/enterprise-reference-architectures/02-progressive-release.md)

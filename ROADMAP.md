@@ -46,3 +46,7 @@ Use the [progressive delivery design](domains/01-sdlc-automation/08-release-engi
 ## Orchestration selection refinement — 2026-12-18
 
 For S01-06, keep AWS-native source/build integration as the primary implementation path. [Compare orchestration alternatives](domains/01-sdlc-automation/05-codepipeline.md#selecting-the-cicd-control-plane); the optional Jenkins sandbox comparison is supplementary. Acceptance: same reviewed commit across agents, parallel independent checks, fail-closed packaging, archived checksum and no deployment. Jenkins/AWS execution awaits authorization; do not delay the first CodeBuild lab to provision a controller.
+
+## Enterprise application track — 2026-12-28
+
+The [enterprise reference portfolio](projects/enterprise-reference-architectures/README.md) adds E01–E08 as distinct acceptance scenarios within existing sprints. E01/E02 extend Sprint 01; E04 supports Sprint 02; E05/E06 support Sprint 03; E07 supports Sprint 04; E08 supports Sprint 05; E03 supports Sprint 06. Use the first existing CodeBuild lab before enabling release automation; test the E06 batch contract offline and retain synthetic data only. No new AWS account, region, organization policy or external repository is required for the review.

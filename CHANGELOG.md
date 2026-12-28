@@ -1,6 +1,12 @@
 # Changelog
 
-## Unreleased — 2026-12-18
+## Unreleased — 2026-12-28
+
+- Add eight original enterprise reference designs, numbered AWS-icon SVGs and staged acceptance criteria across the six domains.
+- Add an offline partial-batch response contract and synthetic tests; separate retry, redrive and durable idempotency concerns.
+- Reconcile PR #10 publication and extend domain indexes, roadmap, project status and evidence journal; no AWS execution.
+
+## CI/CD control plane — 2026-12-18 (PR #10, merged)
 
 - Extend CodePipeline with orchestration trade-offs, action run order, external job workers and distributed Jenkins execution; add an original control-plane comparison SVG.
 - Add one optional sandbox Jenkinsfile with exact-revision checks, parallel quality gates and artifact archival. Reuse the existing app and buildspec; record local checks separately from pending Jenkins/AWS execution.

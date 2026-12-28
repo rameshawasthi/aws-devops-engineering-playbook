@@ -15,3 +15,8 @@ Define the business requirement, implement in sandbox only after approval, execu
 ## Applied engineering notes
 
 - [event driven remediation](01-event-driven-remediation.md) — design patterns, examples, validation plan and official references.
+
+## Enterprise application scenarios
+
+- [E06 — Durable business events](../../projects/enterprise-reference-architectures/06-durable-events.md)
+- [E08 — Event-driven operations](../../projects/enterprise-reference-architectures/08-event-operations.md)

@@ -15,3 +15,9 @@ Define the business requirement, implement in sandbox only after approval, execu
 ## Applied engineering notes
 
 - [failure recovery patterns](01-failure-recovery-patterns.md) — design patterns, examples, validation plan and official references.
+
+## Enterprise application scenarios
+
+- [E02 — Regional progressive release](../../projects/enterprise-reference-architectures/02-progressive-release.md)
+- [E05 — Regional recovery](../../projects/enterprise-reference-architectures/05-regional-recovery.md)
+- [E06 — Durable business events](../../projects/enterprise-reference-architectures/06-durable-events.md)
