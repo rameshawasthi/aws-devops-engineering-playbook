@@ -15,3 +15,10 @@ Define the business requirement, implement in sandbox only after approval, execu
 ## Applied engineering notes
 
 - [multi account governance patterns](01-multi-account-governance-patterns.md) — design patterns, examples, validation plan and official references.
+
+## Enterprise application scenarios
+
+- [E01 — Secure release evidence factory](../../projects/enterprise-reference-architectures/01-release-evidence-factory.md)
+- [E03 — Delegated security governance](../../projects/enterprise-reference-architectures/03-delegated-governance.md)
+- [E04 — Governed hybrid fleet](../../projects/enterprise-reference-architectures/04-hybrid-fleet.md)
+- [E08 — Event-driven operations](../../projects/enterprise-reference-architectures/08-event-operations.md)

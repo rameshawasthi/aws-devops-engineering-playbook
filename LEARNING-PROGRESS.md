@@ -1,6 +1,6 @@
 # Learning progress — public engineering evidence
 
-Updated: 2026-12-18 JST. Private course completion and question-practice statistics are maintained outside this repository. Original engineering notes are not proof of user practical mastery.
+Updated: 2026-12-28 JST. Private course completion and question-practice statistics are maintained outside this repository. Original engineering notes are not proof of user practical mastery.
 
 | Domain | Published foundation (PR #1) | Published applied notes (PR #2) | Implementation and validation |
 |---|---|---|---|
@@ -36,3 +36,18 @@ See [engineering review](learning-journal/2026-12-14-engineering-review.md). Pro
 ## December 18 design checkpoint
 
 The [CI/CD control plane selection extension](domains/01-sdlc-automation/05-codepipeline.md#selecting-the-cicd-control-plane) adds an original comparison of managed orchestration and self-managed execution, custom-worker design, an illustrative Jenkinsfile and a hybrid monitoring configuration delivery scenario. See the [engineering review](learning-journal/2026-12-18-engineering-review.md). The optional Jenkinsfile includes revision checks, parallel gates and artifact archival. Assistant local Python checks and SVG rendering passed; Jenkins and AWS execution remain pending. This checkpoint does not record private study progress or claim practical mastery.
+
+## December 28 engineering checkpoint
+
+PR #10 was verified merged at main commit 51da920. The proposed [enterprise portfolio](projects/enterprise-reference-architectures/README.md) extends existing domain notes with distinct cross-account, regional, and hybrid scenarios, rather than duplicating foundation tutorials.
+
+| Domain | New applied engineering scope |
+|---|---|
+| SDLC | Release evidence retention, private dependencies, immutable promotion and regional rollout |
+| IaC | Fleet registration, image distribution, lifecycle hooks, resource providers and approved updates |
+| Resilience | Recovery gates, regional data boundaries, asynchronous idempotency and retry contracts |
+| Monitoring | Central cross-account views, metric interpretation, access logs and telemetry lifecycle |
+| Incident response | Event routing, failure isolation, deduplication, escalation and guarded remediation |
+| Security | Delegated policy administration, cross-account access, hybrid identity and KMS policies |
+
+See [engineering review](learning-journal/2026-12-28-engineering-review.md). Case studies, diagrams and local examples are proposed for review, not cloud deployment evidence. Existing user-run evidence is unchanged.

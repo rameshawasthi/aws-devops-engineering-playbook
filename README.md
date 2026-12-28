@@ -20,6 +20,8 @@ An independently authored engineering portfolio for designing, implementing, val
 
 - [CI/CD control plane selection: CodePipeline and Jenkins](domains/01-sdlc-automation/05-codepipeline.md#selecting-the-cicd-control-plane) — custom actions, parallel quality gates and hybrid monitoring delivery; optional reviewed Jenkins example.
 
+- [Enterprise reference architecture portfolio](projects/enterprise-reference-architectures/README.md) — eight proposed business scenarios with official AWS icon diagrams, implementation plans and failure tests.
+
 ## Exam-aligned curriculum
 
 | Domain | Exam weight | Navigation |

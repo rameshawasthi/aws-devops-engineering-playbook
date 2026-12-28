@@ -63,3 +63,11 @@ Private inputs may identify gaps and topics only. Never publish source training 
 
 ## Official scope
 [AWS DOP-C02 exam guide](https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02.html) and [in-scope services](https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/dop-02-in-scope-services.html). The guide is not a comprehensive list of questions. This map is planned, not a guarantee of exam coverage.
+
+## Enterprise application and lifecycle checkpoint — 2026-12-28
+
+Use the [enterprise reference portfolio](projects/enterprise-reference-architectures/README.md) to apply the existing curriculum to fictional business operations. New designs prefer supported services and verify enablement by account and Region before implementation.
+
+- AWS CodeCommit reopened to new customers in November 2025; selection still depends on organizational source-control, integration and governance requirements. [AWS announcement](https://docs.aws.amazon.com/codecommit/latest/userguide/history.html).
+- Amazon Lookout for Metrics reached end of support on October 10, 2025; prefer supported monitoring and analysis approaches rather than creating a new dependency. [AWS announcement](https://aws.amazon.com/blogs/machine-learning/transitioning-off-amazon-lookout-for-metrics/).
+- Amazon Timestream for LiveAnalytics closed to new customers on June 20, 2025; evaluate CloudWatch, managed Prometheus or a supported time-series database according to access, data model and retention. [AWS documentation](https://docs.aws.amazon.com/timestream/latest/developerguide/AmazonTimestreamForLiveAnalytics-availability-change.html).

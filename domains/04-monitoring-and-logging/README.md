@@ -15,3 +15,7 @@ Define the business requirement, implement in sandbox only after approval, execu
 ## Applied engineering notes
 
 - [observability patterns](01-observability-patterns.md) — design patterns, examples, validation plan and official references.
+
+## Enterprise application scenarios
+
+- [E07 — Hybrid observability](../../projects/enterprise-reference-architectures/07-hybrid-observability.md)
